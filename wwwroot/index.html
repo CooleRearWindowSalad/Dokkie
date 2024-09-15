@@ -6,6 +6,7 @@
         <title>Dokkie</title>
         <link rel="stylesheet" href="/assets/css/index.css" />
         <link rel="stylesheet" href="/assets/css/demo.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     </head>
 
     <body>
@@ -19,41 +20,65 @@
         </nav>
 
         <main>
-            <h1>Dokkie: de oplossing voor elke betaling.</h1>
+            <section class="hero">
+                <h1>Dokkie - de oplossing voor elke betaling.</h1>
+                <p>
+                    Welkom bij Dokkie. Dokkie is een handige app die is ontworpen om je te helpen bij het 
+                    verdelen van kosten na een gezamenlijk uitje. Of je nu een dagje uit bent geweest met vrienden, 
+                    een gezellige avond hebt gehad met je gezin, of samen met collega's uit eten bent geweest, 
+                    Dokkie maakt het eenvoudig om alle kosten te splitsen.  Zo kun jij je volledig richten op 
+                    het genieten van de leuke momenten zonder gedoe over wie wat heeft betaald.
+                </p>
+                <img src="assets/img/dokkie.png" alt="Dokkie logo">
+            </section>
 
-            <p>
-                Welkom bij Dokkie. Dokkie is een handige app die is ontworpen om je te helpen bij het 
-                verdelen van kosten na een gezamenlijk uitje. Of je nu gezellig een dagje Amsterdam hebt gehad met 
-                vrienden, een gezellige avond hebt gehad met je gezin, of gewoon samen met collega's uit eten bent 
-                geweest, Dokkie zorgt ervoor dat je niet meer hoeft uit te zoeken wie wat heeft betaald en hoe je 
-                de kosten eerlijk kunt verdelen. Want met Dokkie houd je makkelijk overzicht en regel je de 
-                kostenverdeling snel en probleemloos, zodat je je kunt richten op de leuke momenten van je uitje.
-            </p>
+            <div class="buttons">
+                <a href="demo.html" class="button">Nieuw uitje</a>
+                <a href="uitjes.html" class="button">Bestaand uitje</a>
+            </div>
 
-            <img src="assets/img/dokkie.png" alt="Dokkie logo">
+            <section class="faq">
+                <h2>FAQ</h2>
 
+                <div class="faq-item">
+                    <button class="faq-question">Waarom dokkie?</button>
+                    <div class="faq-answer">
+                        <p>Dokkie helpt je om de kosten van een uitje snel en eenvoudig te verdelen.</p>
+                    </div>
+                </div>
 
-            <button>
-            <a href="demo.html" class="button">Nieuw uitje</a>
-            </button>
+                <div class="faq-item">
+                    <button class="faq-question">Hoe gebruik ik dokkie?</button>
+                    <div class="faq-answer">
+                        <p>Je maakt een groep aan en voegt alle betalingen toe. Dokkie verdeelt de kosten 
+                           automatisch.</p>
+                    </div>
+                </div>
 
-            <button>
-            <a href="uitjes.html" class="button">Bestaand uitje</a>
-            </button>
+                <div class="faq-item">
+                    <button class="faq-question">Zijn er kosten verbonden voor het gebruiken van dokkie?</button>
+                    <div class="faq-answer">
+                        <p>Dokkie is gratis voor gebruik. </p>
+                    </div>
+                </div>
 
-            <h2>FAQ</h2>
-            <h4>Waarom dokkie?</h4>
-            <h4>Hoe gebruik ik dokkie?</h4>
-            <h4>Zijn er kosten verbonden voor het gebruiken van dokkie?</h4>
-            <h4>Hoe voeg ik mensen toe aan mijn dokkie groep?</h4>
+                <div class="faq-item">
+                    <button class="faq-question">Hoe voeg ik mensen toe aan mijn dokkie groep?</button>
+                    <div class="faq-answer">
+                        <p>Je kunt mensen eenvoudig toevoegen door hun e-mailadres of gebruikersnaam
+                           in te voeren in de groep.</p>
+                    </div>
+                </div>
+
+            </section>
         </main>
 
-
-        <footer>
+        <footer> 
             <hr>
-            &copy; copyright reserved <br>
+            <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
         </footer>
 
         <script src="/src/index.ts" type="module"></script>
     </body>
 </html>
+
