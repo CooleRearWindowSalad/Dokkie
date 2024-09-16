@@ -1,5 +1,4 @@
 // Selecteer alle FAQ-vragen
-// Selecteer alle FAQ-vragen
 const faqQuestions: NodeListOf<Element> = document.querySelectorAll(".faq-question");
 
 // Voeg een click event listener toe aan elke vraag
@@ -8,12 +7,7 @@ faqQuestions.forEach(question => {
         const answer: HTMLElement | null = question.nextElementSibling as HTMLElement;
 
         // Toggle de zichtbaarheid van het antwoord
-        if (answer.style.display === "block") {
-            answer.style.display = "none";
-        }
-        else {
-            answer.style.display = "block";
-        }
+        answer.style.display = (answer.style.display === "block") ? "none" : "block";
 
         // Toggle actieve klasse voor vraag om de stijl te veranderen
         question.classList.toggle("active");
