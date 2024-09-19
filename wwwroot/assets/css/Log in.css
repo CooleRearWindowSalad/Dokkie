@@ -1,39 +1,43 @@
 /* Algemene body stijl */
 body {
-    font-size: 1.1em;
-    margin: 0;
     font-family: 'Roboto', sans-serif;
-    background-color: #f4f4f4;
-    color: #333;
-    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f4f8;
+    color: #1b262c;
+    line-height: 1.6;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
+/* Main content styling */
+main {
+    flex: 1;
+}
+
+/* Navbar styling */
 nav {
+    background-color: #004d99;
+    color: #fff;
+    padding: 15px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    background-color: #333;
-    color: #ffffff;
-    padding: 10px 20px;
-}
-
-nav .logo-container {
-    display: flex;
     align-items: center;
 }
 
 nav .logo {
-    max-height: 40px;
-    margin-right: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
 }
 
 nav ul {
-    display: flex;
-    list-style-type: none;
+    list-style: none;
     margin: 0;
     padding: 0;
+    display: flex;
 }
 
 nav ul li {
@@ -41,76 +45,89 @@ nav ul li {
 }
 
 nav ul li a {
-    color: #ffffff;
+    color: #fff;
     text-decoration: none;
     font-weight: bold;
-    transition: color 0.3s ease-in-out;
 }
 
-nav ul li a:hover, nav ul li a.active {
-    color: #b3b3b3;
+nav ul li a:hover {
     text-decoration: underline;
 }
 
-main {
-    flex-grow: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.form-section {
-    background-color: #fff;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    width: 100%;
+/* Form container stijl */
+.form-container {
     max-width: 400px;
-    margin: 20px;
+    margin: 50px auto;
+    background: linear-gradient(to right, #ffffff, #f9f9f9);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
 }
 
-.hidden {
-    display: none;
+/* Error message styling */
+.error-message {
+    color: #ff4d4d;
+    font-size: 14px;
+    margin-bottom: 20px;
 }
 
-form label {
+/* Form styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
     display: block;
-    text-align: left;
-    margin-bottom: 5px;
-    color: #005f73;
+    margin-bottom: 8px;
+    font-weight: bold;
 }
 
-form input {
+.form-group input {
     width: 100%;
     padding: 10px;
-    margin-bottom: 20px;
     border: 1px solid #ccc;
     border-radius: 5px;
 }
 
-form button {
-    width: 100%;
-    padding: 10px;
-    background-color: #005f73;
+.form-links {
+    text-align: right;
+}
+
+.form-links a {
+    color: #025a95;
+    text-decoration: none;
+}
+
+.form-links a:hover {
+    text-decoration: underline;
+}
+
+/* Buttons met schaduwen voor een modernere look */
+.button {
+    background-color: #004d99;
     color: #fff;
+    padding: 10px 20px;
+    text-align: center;
     border: none;
     border-radius: 5px;
+    font-weight: bold;
     cursor: pointer;
-}
-
-form button:hover {
-    background-color: #003d34;
-}
-
-footer {
-    background-color: #333;
-    color: white;
-    text-align: center;
-    padding: 10px;
-    position: relative;
-    bottom: 0;
     width: 100%;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.button:hover {
+    background-color: #003366;
+}
+
+/* Footer styling */
+footer {
+    background-color: #004d99;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
     margin-top: auto;
+    width: 100%;
 }
 
