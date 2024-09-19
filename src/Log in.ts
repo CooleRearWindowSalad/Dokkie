@@ -38,6 +38,9 @@ function showLoginError(message: string): void {
     loginError.textContent = message;
 }
 
+// Selecteer het element voor accountgegevens
+const accountDetails: HTMLElement = document.getElementById("accountDetails")!;
+
 // Voeg event listener toe voor login form submission
 document.querySelector("form")!.addEventListener("submit", event => {
     event.preventDefault();
@@ -48,9 +51,10 @@ document.querySelector("form")!.addEventListener("submit", event => {
     // Simuleer een fout voor demo-doeleinden
     if (loginIdentifier.value !== "correct" || loginPassword.value !== "password") {
         showLoginError("Mail/telefoonnummer/gebruikersnaam of wachtwoord is incorrect");
+        accountDetails.style.display = "none"; // Verberg accountgegevens
     }
     else {
         showLoginError(""); // Verwijder foutmelding bij succesvolle login
-        // Voeg hier logica toe voor succesvolle login
+        accountDetails.style.display = "block"; // Toon accountdetails
     }
 });

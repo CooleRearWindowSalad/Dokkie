@@ -1,78 +1,56 @@
 /* Algemene body stijl */
 body {
-    font-family: 'Roboto', sans-serif;
+    font-size: 1.1em;
     margin: 0;
-    padding: 0;
-    background-color: #f0f4f8;
-    color: #1b262c;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f4f8; /* Licht blauwgrijs achtergrond */
+    color: #1b262c; /* Donkergrijs/blauw voor tekst */
     line-height: 1.6;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    justify-content: center; /* Centreert verticaal */
+    align-items: center; /* Centreert horizontaal */
+    min-height: 100vh; /* Zorgt ervoor dat de body de volledige hoogte van het venster gebruikt */
 }
 
-/* Main content styling */
+/* Hoofdsectie */
 main {
-    flex: 1;
-}
-
-/* Navbar styling */
-nav {
-    background-color: #004d99;
-    color: #fff;
-    padding: 15px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: center; /* Centreert horizontaal */
+    align-items: center; /* Centreert verticaal */
+    text-align: center; /* Centreert de tekst in de main sectie */
 }
 
-nav .logo {
-    color: #fff;
-    text-decoration: none;
-    font-size: 24px;
-    font-weight: bold;
-}
-
-nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-}
-
-nav ul li {
-    margin-left: 20px;
-}
-
-nav ul li a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-nav ul li a:hover {
-    text-decoration: underline;
-}
-
-/* Form container stijl */
-.form-container {
-    max-width: 400px;
-    margin: 50px auto;
-    background: linear-gradient(to right, #ffffff, #f9f9f9);
-    padding: 20px;
+/* Formulier sectie */
+.form-section {
+    width: 100%;
+    max-width: 500px;
+    background-color: #d9edf7; /* Lichtere achtergrondkleur die bij de navbar/footer past */
+    padding: 30px;
     border-radius: 10px;
-    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
-    position: relative;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1); /* Schaduw voor diepte */
+    margin: 20px; /* Voeg marge toe voor een betere lay-out */
 }
 
-/* Error message styling */
+/* Formulier container stijl */
+.form-container {
+    margin: 0 auto;
+}
+
+/* Titel stijl */
+.form-container h2 {
+    margin: 0; /* Verwijder standaard marge */
+    padding: 20px 0; /* Voeg wat padding toe */
+}
+
+/* Foutmelding stijl */
 .error-message {
     color: #ff4d4d;
     font-size: 14px;
     margin-bottom: 20px;
 }
 
-/* Form styling */
+/* Formulier stijl */
 .form-group {
     margin-bottom: 20px;
 }
@@ -86,48 +64,32 @@ nav ul li a:hover {
 .form-group input {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid #ddd;
     border-radius: 5px;
 }
 
-.form-links {
-    text-align: right;
-}
-
-.form-links a {
-    color: #025a95;
-    text-decoration: none;
-}
-
-.form-links a:hover {
-    text-decoration: underline;
-}
-
-/* Buttons met schaduwen voor een modernere look */
+/* Knoppen */
 .button {
-    background-color: #004d99;
+    background-color: #166faa; /* Donkerblauw voor knoppen */
     color: #fff;
     padding: 10px 20px;
-    text-align: center;
-    border: none;
+    text-decoration: none;
     border-radius: 5px;
     font-weight: bold;
-    cursor: pointer;
+    transition: background-color 0.3s ease-in-out; 
     width: 100%;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    border: none;
 }
 
 .button:hover {
-    background-color: #003366;
+    background-color: #4c9976; /* Groene kleur bij hover */ 
 }
 
-/* Footer styling */
+/* Footer stijl */
 footer {
-    background-color: #004d99;
-    color: #fff;
-    padding: 15px;
     text-align: center;
-    margin-top: auto;
-    width: 100%;
+    padding: 20px;
+    background-color: #025a95;
+    color: #ffffff;
+    margin-top: auto; /* Zorgt ervoor dat de footer onderaan de pagina blijft */
 }
-

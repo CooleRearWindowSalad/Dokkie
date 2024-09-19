@@ -5,75 +5,85 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dokkie - Login</title>
     <link rel="stylesheet" href="/assets/css/index.css" />
-    <link rel="stylesheet" href="/assets/css/demo.css" />
+    <link rel="stylesheet" href="/assets/css/login.css" />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
-<body style="background-image: url('/assets/images/background.jpg'); background-size: cover; background-position: center;">
-
+<body>
     <nav>
         <a href="index.html" class="logo">Dokkie</a>
         <ul>
-            <li><a href="index.html" class="active"></a></li>
             <li><a href="demo.html">Nieuw uitje</a></li>
             <li><a href="uitjes.html">Bestaand uitje</a></li>          
-            <li><a href="login.html" class="login-button"><i class="fa fa-lock"></i> Log in</a></li>
+            <li><a href="log in.html" class="login-button"><i class="fa fa-lock"></i> Log in</a></li>
         </ul>
     </nav>
 
     <main>
-        <!-- Login form -->
-        <div class="form-container" id="loginForm">
-            <h2>Inloggen</h2>
-            <div id="loginError" class="error-message"></div>
-            <form>
-                <div class="form-group">
-                    <label for="login-identifier">Gebruikersnaam, e-mail of telefoonnummer</label>
-                    <input type="text" id="login-identifier" placeholder="Vul hier je gegevens in" required>
-                </div>
-                <div class="form-group">
-                    <label for="login-password">Wachtwoord</label>
-                    <input type="password" id="login-password" placeholder="Vul hier je wachtwoord in" required>
-                </div>
-                <div class="form-links">
-                    <a href="#" id="forgotPasswordLink">Wachtwoord vergeten?</a>
-                </div>
-                <button type="submit" class="button">Inloggen</button>
-                <div class="form-links">
-                    <p>Nog geen account? <a href="#" id="registerLink">Aanmelden</a></p>
-                </div>
-            </form>
-        </div>
+        <section class="form-section">
+            <div class="form-container" id="loginForm">
+                <h2>Inloggen</h2>
+                <div id="loginError" class="error-message"></div>
+                <form>
+                    <div class="form-group">
+                        <label for="login-identifier">Gebruikersnaam, e-mail of telefoonnummer</label>
+                        <input type="text" id="login-identifier" placeholder="Vul hier je gegevens in" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Wachtwoord</label>
+                        <input type="password" id="login-password" placeholder="Vul hier je wachtwoord in" required>
+                    </div>
+                    <div class="form-links">
+                        <a href="#" id="forgotPasswordLink">Wachtwoord vergeten?</a>
+                    </div>
+                    <button type="submit" class="button">Inloggen</button>
+                    <div class="form-links">
+                        <p>Nog geen account? <a href="#" id="registerLink">Aanmelden</a></p>
+                    </div>
+                </form>
+            </div>
 
-        <!-- Registration form -->
-        <div class="form-container" id="registerForm" style="display: none;">
-            <h2>Aanmelden</h2>
-            <form>
-                <div class="form-group">
-                    <label for="register-email-phone">E-mail of telefoonnummer</label>
-                    <input type="text" id="register-email-phone" placeholder="Vul hier je e-mail of telefoonnummer in" required>
-                </div>
-                <div class="form-group">
-                    <label for="register-username">Gebruikersnaam</label>
-                    <input type="text" id="register-username" placeholder="Kies een gebruikersnaam" required>
-                </div>
-                <div class="form-group">
-                    <label for="register-password">Wachtwoord</label>
-                    <input type="password" id="register-password" placeholder="Kies een wachtwoord" required>
-                </div>
-                <div class="form-group">
-                    <label for="confirm-password">Bevestig wachtwoord</label>
-                    <input type="password" id="confirm-password" placeholder="Bevestig je wachtwoord" required>
-                </div>
-                <button type="submit" class="button">Aanmelden</button>
-                <div class="form-links">
-                    <p>Heb je al een account? <a href="#" id="loginLink">Inloggen</a></p>
-                </div>
-            </form>
+            <div class="form-container" id="registerForm" style="display: none;">
+                <h2>Aanmelden</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="register-email-phone">E-mail of telefoonnummer</label>
+                        <input type="text" id="register-email-phone" placeholder="Vul hier je e-mail of telefoonnummer in" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-username">Gebruikersnaam</label>
+                        <input type="text" id="register-username" placeholder="Kies een gebruikersnaam" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Wachtwoord</label>
+                        <input type="password" id="register-password" placeholder="Kies een wachtwoord" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Bevestig wachtwoord</label>
+                        <input type="password" id="confirm-password" placeholder="Bevestig je wachtwoord" required>
+                    </div>
+                    <button type="submit" class="button">Aanmelden</button>
+                    <div class="form-links">
+                        <p>Heb je al een account? <a href="#" id="loginLink">Inloggen</a></p>
+                    </div>
+                </form>
+            </div>
+        </section>
+        
+        <div id="accountDetails" style="display: none;">
+            <h3>Account Gegevens</h3>
+            <p>Hier zijn je bestaande uitjes:</p>
+            <ul>
+                <li>Uitje 1</li>
+                <li>Uitje 2</li>
+                <li>Uitje 3</li>
+            </ul>
+            <p>Hier kun je nieuwe uitjes toevoegen.</p>
         </div>
     </main>
 
     <footer>
+        <hr>
         <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
     </footer>
 
