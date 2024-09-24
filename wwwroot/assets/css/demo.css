@@ -1,10 +1,25 @@
+/* Zorg ervoor dat de body en html de volledige hoogte gebruiken */
+html, body {
+    height: 100%;
+}
+
+/* Flexbox toepassen op de body */
 body {
     font-family: 'Roboto', sans-serif;
     margin: 0;
     padding: 0;
     background-color: #f0f4f8; /* Licht blauwgrijs achtergrond */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Zorg ervoor dat de footer naar beneden wordt gedrukt */
 }
 
+/* Zorg dat main het beschikbare gebied inneemt */
+main {
+    flex-grow: 1;
+}
+
+/* Navbar stijlen */
 nav {
     background-color: #025a95; /* Navbar kleur */
     padding: 10px;
@@ -16,6 +31,7 @@ nav a {
     margin: 0 15px;
 }
 
+/* Formulier sectie */
 .form-section {
     margin: 20px auto;
     max-width: 600px;
@@ -26,11 +42,13 @@ nav a {
     text-align: center;
 }
 
+/* Error bericht */
 .error {
     color: #ff0000;
     margin-bottom: 10px;
 }
 
+/* Knoppen stijlen */
 button {
     background-color: #166faa; /* Donkerblauw voor knoppen */
     color: white;
@@ -45,4 +63,14 @@ button:hover {
     background-color: #4c9976; /* Groene kleur bij hover */
 }
 
+/* Footer stijlen */
+footer {
+    text-align: center;
+    padding: 10px 0;
+    background-color: #025a95;
+    color: white;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
 
