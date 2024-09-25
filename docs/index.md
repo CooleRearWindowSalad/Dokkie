@@ -2,7 +2,7 @@
 2-8: opstartweek. Ik heb alleen alle programma's geïnstalleerd.
 9-15: Ik heb een startpagina gemaakt. Ik ben ook begonnen met de navbar te stylen. 
 16-22 septmber: Ik heb een login pagina gemaakt en een pagina gemaakt waar je een uitje kan aanmaken.
-24 september: ik ben begonnen aan een aanmeldpagina.
+23-29 september: ik ben begonnen aan een aanmeldpagina.
 
 
 
