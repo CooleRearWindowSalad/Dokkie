@@ -24,38 +24,27 @@
             <h2>Maak een nieuw uitje</h2>
             <div id="error-message" class="error"></div>
             <div class="form-group">
+                <p> Vul hieronder de naam van uw uitje toe en sla het op. Onder het kopje "bestaand uitje"
+                    kunt u uw bestaande uitjes bekijken.
+                </p>
                 <label for="outing-name">Naam van het uitje</label>
                 <input type="text" id="outing-name" placeholder="Bijv. borrelavond" required>
             </div>
 
-            <p>
-                Voeg hieronder de deelnemers van je groep toe. Dit kun je doen door hun e-mailadres, 
-                telefoonnummer of gebruikersnaam in te vullen hieronder. De deelnemers kunnen later nog 
-                gewijzigd worden.
-            </p>
-
-            <div>
-                <label for="outing-name">Persoon toevoegen</label>
-                <input type="text" id="outing-name">
-            </div>
-            <div>
-                <label for="outing-name">Persoon toevoegen</label>
-                <input type="text" id="outing-name">
-            </div>
-            <div>
-                <label for="outing-name">Persoon toevoegen</label>
-                <input type="text" id="outing-name">
-            </div>
-            
-            <button id= "id= add-persons" class="button"> Nog een persoon toevoegen</button>
             <button id="save-button" class="button">Opslaan</button>
         </section>
-    </main>
 
+        <section class="saved-outings-sectie">
+                <h3>Opgeslagen Uitjes</h3>
+                <ul id="saved-outings-lijst"></ul> 
+        </section>
+
+
+    </main>
     <footer>
         <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
     </footer>
 
-    <script src="/src/demo.ts" type="module"></script>
+    <script src="/src/demo.js" type="module"></script>
 </body>
 </html>
