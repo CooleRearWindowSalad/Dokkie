@@ -33,36 +33,49 @@ document.addEventListener('DOMContentLoaded', function() {
             const savedParticipants = JSON.parse(localStorage.getItem(participantsKey)) || [];
             displaySavedParticipants(savedParticipants);
 
-            addParticipantButton.addEventListener('click', function() {
-                participantCount++;
-                const newInput = document.createElement('input');
-                newInput.type = 'text';
-                newInput.placeholder = `Deelnemer ${participantCount}`;
-                participantFields.appendChild(newInput);
+            participantFields.innerHTML = ''; 
+            const initialParticipants = [document.createElement('input'), document.createElement('input')];
+
+            // todo: add validation//
+            initialParticipants.forEach((input, index) => {
+                input.type = 'text';
+                input.placeholder = `Deelnemer ${index + 1}`;
+                participantFields.appendChild(input);
             });
 
-            saveParticipantsButton.addEventListener('click', function() {
-                const participantNames = [];
+            addParticipantButton.onclick = function() {
+                if (participantCount < 10) {
+                    participantCount++;
+                    const newInput = document.createElement('input');
+                    newInput.type = 'text';
+                    newInput.placeholder = `Deelnemer ${participantCount}`;
+                    participantFields.appendChild(newInput);
+                } else {
+                    alert('Maximaal 10 deelnemers toegestaan.');
+                }
+            };
+
+            saveParticipantsButton.onclick = function() {
+                const participantNames = new Set(); 
                 const inputs = participantFields.querySelectorAll('input');
-                
+
                 inputs.forEach(input => {
                     const name = input.value.trim();
-                    if (name && !participantNames.includes(name)) {
-                        participantNames.push(name);
-                    }
+                    if (name) participantNames.add(name);
                 });
 
-                if (participantNames.length < 2) {
+                if (participantNames.size < 2) {
                     alert('Vul minimaal twee unieke namen in.');
                     return;
                 }
 
-                localStorage.setItem(participantsKey, JSON.stringify(participantNames));
-                displaySavedParticipants(participantNames);
+                localStorage.setItem(participantsKey, JSON.stringify(Array.from(participantNames)));
+                displaySavedParticipants(Array.from(participantNames));
                 alert('Deelnemers zijn opgeslagen.');
-            });
+            };
         }
     });
+});
     function displaySavedParticipants(participants) {
         savedParticipantsList.innerHTML = '';
         if (participants.length > 0) {
@@ -72,5 +85,4 @@ document.addEventListener('DOMContentLoaded', function() {
                 savedParticipantsList.appendChild(listItem);
             });
         }
-    }
-});
+    };

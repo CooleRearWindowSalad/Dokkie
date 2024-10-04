@@ -1,50 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
-
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Bestaande Uitjes</title>
-        <link rel="stylesheet" href="/assets/css/uitjes.css" />
-      </head>
-      
-  <body>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bestaande Uitjes</title>
+    <link rel="stylesheet" href="/assets/css/uitjes.css" />
+</head>
+<body>
     <nav>
-      <a href="index.html" class="logo">Dokkie</a>
-      <ul>
-        <li><a href="demo.html">Nieuw uitje</a></li>
-        <li><a href="uitjes.html">Bestaand uitje</a></li>
-      </ul>
+        <a href="index.html" class="logo">Dokkie</a>
+        <ul>
+            <li><a href="demo.html">Nieuw uitje</a></li>
+            <li><a href="uitjes.html">Bestaand uitje</a></li>
+        </ul>
     </nav>
 
     <main>
-      <section class="outings-list">
-        <h1>Bestaande Uitjes</h1>
-        <p>Klik op een uitje om deelnemers toe te voegen of te bekijken:</p>
-        <ul id="outings"></ul>
-      </section>
+        <section class="outings-list">
+            <h1>Bestaande Uitjes</h1>
+            <p>Klik op een uitje om deelnemers toe te voegen of te bekijken:</p>
+            <ul id="outings"></ul>
+        </section>
 
-      <section class="outing-details" id="outing-details">
-        <h2 id="outing-name"></h2>
-        <div id="participant-section">
-          <h3>Deelnemers:</h3>
-          <div id="participant-fields">
-            <input type="text" id="participant-1" placeholder="Deelnemer 1" />
-            <input type="text" id="participant-2" placeholder="Deelnemer 2" />
-          </div>
-          <button id="add-participant">+ Voeg meer deelnemers toe</button>
-          <button id="save-participants">Sla deelnemers op</button>
+        <section class="outing-details" id="outing-details">
+            <h2 id="outing-name"></h2>
+            <div id="participant-section">
+                <h3>Deelnemers:</h3>
+                <div id="participant-fields">
+                    <input type="text" id="participant-1" placeholder="Deelnemer 1" />
+                    <input type="text" id="participant-2" placeholder="Deelnemer 2" />
+                </div>
+                <button id="add-participant">+ Voeg meer deelnemers toe</button>
+                <button id="save-participants">Sla deelnemers op</button>
 
-          <h3>Opgeslagen Deelnemers:</h3>
-          <ul id="saved-participants"></ul>
-        </div>
-      </section>
+                <h3>Opgeslagen Deelnemers:</h3>
+                <ul id="saved-participants"></ul>
+            </div>
+        </section>
     </main>
+    <br>
+    <br>
 
     <footer>
-      <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
+        <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
     </footer>
 
     <script src="/src/uitjes.js"></script>
-  </body>
+</body>
 </html>

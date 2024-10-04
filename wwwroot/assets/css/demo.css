@@ -5,7 +5,7 @@ body {
 }
 
 nav {
-    background-color: #4CAF50;
+    background-color: #025a95;
     padding: 10px;
 }
 
@@ -66,4 +66,16 @@ nav a {
     background-color: #45a049; 
 }
 
+footer {
+    text-align: center;
+    padding: 10px 0;
+    background-color: #025a95; 
+    color: white;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
 
+footer p { 
+    margin: 0; 
+}
