@@ -1,20 +1,17 @@
-/* Algemene body stijl */
 body { 
     font-size: 1.1em;
     margin: 0;
     font-family: 'Roboto', sans-serif;
-    background-color: #f0f4f8; /* Licht blauwgrijs achtergrond */
-    color: #1b262c; /* Donkergrijs/blauw voor tekst */
+    background-color: #f0f4f8; 
+    color: #1b262c; 
     line-height: 1.6; 
 }
 
-
-/* Navigatiebalk */
 nav { 
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #166faa; /* Donkerblauw achtergrond */
+    background-color: #104c73; 
     color: #ffffff;
     padding: 10px 20px; 
 }
@@ -56,15 +53,13 @@ nav ul li a:focus {
 }
 
 nav ul li a:active {
-    color: #38b57d;
+    color: hsl(242, 47%, 29%);
 }
 
-/* No underline for login button */
 nav ul li a.login-button::after {
     display: none;
 }
 
-/* Adding an underline effect with pseudo-element */
 nav ul li a::after {
     content: '';
     display: block;
@@ -72,7 +67,7 @@ nav ul li a::after {
     height: 2px;
     background-color: #ffffff;
     position: absolute;
-    bottom: -4px; /* Adjust this value to move the underline up or down */
+    bottom: -4px; 
     left: 0;
     transform: scaleX(0);
     transform-origin: bottom right;
@@ -85,59 +80,34 @@ nav ul li a:focus::after {
     transform-origin: bottom left;
 }
 
-
 nav img { 
-    width: 50px; /* Breedte van het logo */
+    width: 50px; 
     height: auto;
-    margin-right: 10px; /* Ruimte tussen logo en tekst */ 
+    margin-right: 10px;  
 }
 
-.login-button {
-    background-color: #4c9976;
-    color: #ffffff;
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-weight: bold;
-    text-decoration: none; /* Ensure no underline */
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    transition: background-color 0.3s ease-in-out;
-}
-
-.login-button:hover {
-    background-color: #38b57d;
-}
-
-nav ul li a.login-button { 
-    color: #ffffff !important; 
-}
-
-/* Hoofdsectie */
 main { 
     margin: 20px; 
 }
 
-/* Homepage sectie */
 .homepage { 
-    background-color: #d1e7dd; /* Zacht mintgroen voor de homepage-sectie */
+    background-color: #d1e7dd; 
     padding: 40px;
     border-radius: 10px;
     text-align: center; 
-    box-shadow: 0px 6px 20px #1b262c; /* Grotere en donkerdere schaduw */
+    box-shadow: 0px 6px 20px #1b262c; 
+    border: 1px solid #4c9976; 
 }
 
 .homepage h1 { 
     font-size: 2.5em;
-    color: #1b262c; /* Donkergrijs/blauw voor de koptekst */
+    color: #1b262c; 
     margin-bottom: 20px; 
 }
 
-
-
 .homepage p { 
     font-size: 1.2em;
-    color: #555; /* Neutrale kleur voor de paragrafen */
+    color: #555; 
     max-width: 800px;
     margin: 0 auto; 
 }
@@ -149,7 +119,6 @@ main {
     box-shadow: 0px 4px 15px rgba(00, 00, 00, 0.1); 
 }
 
-/* Knoppen */
 .buttons { 
     display: flex;
     justify-content: center;
@@ -158,7 +127,7 @@ main {
 }
 
 .button { 
-    background-color: #025a95; /* Donkerblauw voor knoppen */
+    background-color: #025a95; 
     color: #fff;
     padding: 10px 20px;
     text-decoration: none;
@@ -168,17 +137,33 @@ main {
 }
 
 .button:hover { 
-    background-color: #3da1e4; /* Helderblauw bij hover */ 
+    background-color: #3da1e4; 
 }
 
-/* FAQ sectie */
+.outing-box {
+    background-color: #f0f4f8;
+    border: 1px solid #166faa;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.outing-box:hover {
+    background-color: #e0ebf5;
+}
+
 .faq { 
     margin-top: 40px;
-    background-color: #d1e7dd; /* Zelfde mintgroen als de hero-sectie */
+    background-color: #d1e7dd; 
     padding: 20px;
     border-radius: 10px;
-    box-shadow: 0px 4px 15px;
+    box-shadow: 0px 4px 15px rgb(58, 57, 57); 
+    border: 1px solid #4c9976; 
 }
+
 .faq h2 { 
     text-align: center;
 }
@@ -205,16 +190,15 @@ main {
 }
 
 .faq-question:after {
-    content: '\25C0'; /* Unicode voor de linker pijl */
+    content: '\25C0'; 
     font-size: 1.2em;
     transition: transform 0.3s ease-in-out;
-    margin-left: 10px; /* Ruimte tussen de vraag en de pijl */
+    margin-left: 10px; 
 }
 
 .faq-question.active:after {
-    transform: rotate(-90deg); /* Pijl wijst naar beneden bij actief */
+    transform: rotate(-90deg); 
 }
-
 
 .faq-answer { 
     display: none;
@@ -223,17 +207,16 @@ main {
     border-radius: 5px;
 }
 
-/* Footer stijl */
 footer {
     text-align: center;
-    padding: 20px;
-    background-color: #025a95;
-    color: #ffffff;
-    border-radius: 5px;
-    margin-top: 40px; /* Verhoogde afstand van de FAQ-sectie */
+    padding: 10px 0;
+    background-color: #025a95; 
+    color: white;
+    position: relative;
+    bottom: 0;
+    width: 100%;
 }
 
 footer p { 
     margin: 0; 
 }
-

@@ -1,44 +1,51 @@
-/* eslint-disale */
 const saveButton = document.getElementById("save-button");
 const outingNameInput = document.getElementById("outing-name");
 const errorMessage = document.getElementById("error-message");
-const SavedOutingsLijst = document.getElementById("saved-outings-lijst");
+const savedOutingsList = document.getElementById("saved-outings-list");
 
-function displaySavedOutings () {
-    const savedOutingNames = (localStorage.getItem("outings"));
-}
-savedOutingsList.innerHTML = "";
-if (savedOutings.length === 0) {
-    savedOutingsList.textContent = "Er zijn nog geen uitjes opgeslagen.";
-} else {
+function displaySavedOutings() {
+    const savedOutings = JSON.parse(localStorage.getItem("outings")) || [];
+
+    savedOutingsList.innerHTML = "";
+
     savedOutings.forEach((outing) => {
         const li = document.createElement("li");
-        li.textContent = outing;
+        li.classList.add("outing-item");
+
+        const outingText = document.createElement("span");
+        outingText.classList.add("outing-text");
+        outingText.textContent = outing;
+        li.appendChild(outingText);
+
+        const redirectButton = document.createElement("button");
+        redirectButton.innerHTML = '<i class="fas fa-arrow-right"></i>';
+        redirectButton.classList.add("redirect-button");
+        redirectButton.onclick = function() {
+            window.location.href = "uitjes.html"; 
+        };
+        li.appendChild(redirectButton);
+
         savedOutingsList.appendChild(li);
     });
 }
 
-
 if (saveButton) {
     saveButton.addEventListener("click", () => {
-        const outingName = outingNameInput.value;
+        const outingName = outingNameInput.value.trim();
+
         if (outingName === "") {
-            if (errorMessage instanceof HTMLElement) {
-                errorMessage.textContent = "Vul alstublieft de naam van het uitje in.";
-            }
+            errorMessage.textContent = "Vul alstublieft de naam van het uitje in.";
             return;
         }
 
-        const outings = JSON.parse(localStorage.getItem("outings") || "[]"); 
+        const outings = JSON.parse(localStorage.getItem("outings")) || [];
         outings.push(outingName);
         localStorage.setItem("outings", JSON.stringify(outings));
 
-        if (errorMessage instanceof HTMLElement) {
-            errorMessage.textContent = ""; // Foutmelding wissen
-        }
-        if (outingNameInput instanceof HTMLInputElement) {
-            outingNameInput.value = ""; // Invoerveld leegmaken
-        }
-        displaySavedOutings()
-    });    document.addEventListener("DOMContentLoaded", displaySavedOutings);
+        errorMessage.textContent = "";
+        outingNameInput.value = "";
+        displaySavedOutings();
+    });
 }
+
+document.addEventListener("DOMContentLoaded", displaySavedOutings);

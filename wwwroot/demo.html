@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dokkie - Nieuw Uitje</title>
+
     <link rel="stylesheet" href="/assets/css/index.css" />
     <link rel="stylesheet" href="/assets/css/demo.css" />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
@@ -14,33 +15,30 @@
     <nav>
         <a href="index.html" class="logo">Dokkie</a>
         <ul>
+            <li><a href="index.html" class="active"></a></li>
             <li><a href="demo.html">Nieuw uitje</a></li>
-            <li><a href="uitjes.html">Bestaand uitje</a></li>          
+            <li><a href="uitjes.html">Bestaand uitje</a></li>         
         </ul>
     </nav>
 
     <main>
+        <br>
         <section class="form-section">
             <h2>Maak een nieuw uitje</h2>
             <div id="error-message" class="error"></div>
             <div class="form-group">
-                <p> Vul hieronder de naam van uw uitje toe en sla het op. Onder het kopje "bestaand uitje"
-                    kunt u uw bestaande uitjes bekijken.
-                </p>
+                <p>Vul hieronder de naam van uw uitje toe en sla het op. Onder het kopje "bestaand uitje" kunt 
+                    u uw bestaande uitjes bekijken.</p>
                 <label for="outing-name">Naam van het uitje</label>
                 <input type="text" id="outing-name" placeholder="Bijv. borrelavond" required>
             </div>
 
             <button id="save-button" class="button">Opslaan</button>
+            <ul id="saved-outings-list" class="saved-outings"></ul> 
+            
         </section>
-
-        <section class="saved-outings-sectie">
-                <h3>Opgeslagen Uitjes</h3>
-                <ul id="saved-outings-lijst"></ul> 
-        </section>
-
-
     </main>
+
     <footer>
         <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
     </footer>

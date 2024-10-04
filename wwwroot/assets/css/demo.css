@@ -1,97 +1,69 @@
-html, body {
-    height: 100%;
-}
-
-
 body {
     font-family: 'Roboto', sans-serif;
+    background-color: #f5f5f5; 
     margin: 0;
-    padding: 0;
-    background-color: #f0f4f8; /* Licht blauwgrijs achtergrond */
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between; 
 }
-
-
-main {
-    flex-grow: 1;
-}
-
 
 nav {
-    background-color: #025a95; /* Navbar kleur */
+    background-color: #4CAF50;
     padding: 10px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin: 0 15px;
+    padding: 10px;
 }
-
 
 .form-section {
-    margin: 20px auto;
-    max-width: 600px;
-    background-color: #ffffff; 
+    background-color: #fff;
     padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 15px black; 
-    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    max-width: 600px; 
 }
 
-
-.error {
-    color: #ff0000;
-    margin-bottom: 10px;
-}
-
-
-button {
-    background-color: #166faa; 
+.button {
+    background-color: #4CAF50; 
     color: white;
-    padding: 10px 20px;
     border: none;
-    border-radius: 5px;
+    padding: 10px 20px;
     cursor: pointer;
-    margin-top: 10px;
+    border-radius: 5px;
 }
 
-button:hover {
-    background-color: #4c9976; /* Groene kleur bij hover */
+.button:hover {
+    background-color: #45a049; 
 }
 
-.saved-outings-sectie {
-    margin: 20px auto;
-    max-width: 600px;
-    background-color: #f7fafc;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 15px rgb(84, 84, 84);
-    text-align: center;
-}
-
-.saved-outings-sectie ul {
+.saved-outings {
     list-style-type: none;
     padding: 0;
 }
 
-.saved-outings-sectie li {
-    padding: 8px;
-    background-color: #e0eaf0;
-    margin-bottom: 10px;
+.outing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ddd;
     border-radius: 5px;
+    background-color: #f9f9f9;
+    margin-top: 10px; 
 }
 
-
-footer {
-    text-align: center;
-    padding: 10px 0;
-    background-color: #025a95;
+.redirect-button {
+    background-color: #4CAF50; 
     color: white;
-    position: relative;
-    bottom: 0;
-    width: 100%;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
 }
+
+.redirect-button:hover {
+    background-color: #45a049; 
+}
+
 
