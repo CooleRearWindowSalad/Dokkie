@@ -25,7 +25,7 @@ nav a {
 }
 
 .button {
-    background-color: #4CAF50; 
+    background-color: #025a95;  
     color: white;
     border: none;
     padding: 10px 20px;
@@ -34,7 +34,7 @@ nav a {
 }
 
 .button:hover {
-    background-color: #45a049; 
+    background-color: #025a95; 
 }
 
 .saved-outings {
@@ -54,7 +54,7 @@ nav a {
 }
 
 .redirect-button {
-    background-color: #4CAF50; 
+    background-color: #025a95; 
     color: white;
     border: none;
     border-radius: 5px;
@@ -63,7 +63,7 @@ nav a {
 }
 
 .redirect-button:hover {
-    background-color: #45a049; 
+    background-color: #025a95; 
 }
 
 footer {
