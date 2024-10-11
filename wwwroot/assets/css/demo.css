@@ -16,21 +16,44 @@ nav a {
 }
 
 .form-section {
-    background-color: #fff;
-    padding: 20px;
+    background-color: #e8f4fb; 
+    padding: 40px; 
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    margin: 40px auto;
+    max-width: 650px; 
+    text-align: center; 
+}
+
+h2 {
+    text-align: center; 
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+input[type="text"] {
+    width: 80%; 
+    padding: 15px; 
+    margin: 15px auto; 
+    display: block; 
     border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    margin: 20px auto;
-    max-width: 600px; 
+    border: 1px solid #ccc;
 }
 
 .button {
-    background-color: #025a95;  
+    background-color: #0276c2; 
     color: white;
-    border: none;
-    padding: 10px 20px;
+    padding: 12px 24px; 
     cursor: pointer;
     border-radius: 5px;
+    border: none;
+    margin: 20px auto; 
+    display: block;
+    transition: background-color 0.3s ease;
 }
 
 .button:hover {
@@ -54,7 +77,7 @@ nav a {
 }
 
 .redirect-button {
-    background-color: #025a95; 
+    background-color: #4691c2; 
     color: white;
     border: none;
     border-radius: 5px;
@@ -63,7 +86,7 @@ nav a {
 }
 
 .redirect-button:hover {
-    background-color: #025a95; 
+    background-color: #3b3c3d; 
 }
 
 footer {
