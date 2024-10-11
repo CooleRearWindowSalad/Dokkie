@@ -60,6 +60,13 @@ input[type="text"] {
     background-color: #025a95; 
 }
 
+.error {
+    color: red; 
+    font-weight: bold; 
+    margin-top: 10px;
+}
+
+
 .saved-outings {
     list-style-type: none;
     padding: 0;
