@@ -6,9 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const participantFields = document.getElementById('participant-fields');
     const addParticipantButton = document.getElementById('add-participant');
     const saveParticipantsButton = document.getElementById('save-participants');
-    const messageContainer = document.createElement('p');
-    messageContainer.id = 'message-container';
-    outingDetailsSection.appendChild(messageContainer);
+    const messageContainer = document.getElementById('message-container');
 
     let participantCount = 2;
     const outings = JSON.parse(localStorage.getItem('outings')) || [];
@@ -80,7 +78,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 messageContainer.style.color = 'green';
             };
         }
-    });    });
+    });
+
     function displaySavedParticipants(participants) {
         savedParticipantsList.innerHTML = '';
         if (participants.length > 0) {
@@ -90,4 +89,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 savedParticipantsList.appendChild(listItem);
             });
         }
-    };
+    }
+});
+
