@@ -11,16 +11,13 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #025a95;
+    background-color: #025a95; 
     color: #ffffff;
     padding: 10px 20px;
-    position: fixed; 
-    top: 0;
-    width: 100%;
-    z-index: 1000; 
 }
 
-nav .logo {
+
+nav .logo { 
     font-size: 1.5em;
     font-weight: bold;
     margin: 0;
@@ -29,16 +26,18 @@ nav .logo {
     color: #ffffff;
 }
 
-nav ul {
+nav ul { 
     display: flex;
     list-style-type: none;
     margin: 0;
-    padding: 0;
+    padding: 0; 
 }
 
-nav ul li {
-    margin-left: 20px;
+nav ul li { 
+    margin-left: 20px; 
     position: relative;
+    display: flex;
+    align-items: center;
 }
 
 nav ul li a {
@@ -54,6 +53,14 @@ nav ul li a:focus {
     color: #98c1d9;
 }
 
+nav ul li a:active {
+    color: hsl(242, 47%, 29%);
+}
+
+nav ul li a.login-button::after {
+    display: none;
+}
+
 nav ul li a::after {
     content: '';
     display: block;
@@ -61,7 +68,7 @@ nav ul li a::after {
     height: 2px;
     background-color: #ffffff;
     position: absolute;
-    bottom: -4px;
+    bottom: -4px; 
     left: 0;
     transform: scaleX(0);
     transform-origin: bottom right;
@@ -72,6 +79,12 @@ nav ul li a:hover::after,
 nav ul li a:focus::after {
     transform: scaleX(1);
     transform-origin: bottom left;
+}
+
+nav img { 
+    width: 50px; 
+    height: auto;
+    margin-right: 10px;  
 }
 
 main {
@@ -152,9 +165,9 @@ ul#saved-participants li {
 footer {
     text-align: center;
     padding: 10px 0;
-    background-color: #025a95;
+    background-color: #025a95; 
     color: white;
-    position: fixed; 
+    position: relative;
     bottom: 0;
     width: 100%;
 }
