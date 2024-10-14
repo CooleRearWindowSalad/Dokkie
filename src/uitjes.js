@@ -7,6 +7,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const addParticipantButton = document.getElementById('add-participant');
     const saveParticipantsButton = document.getElementById('save-participants');
     const messageContainer = document.getElementById('message-container');
+    const costDateInput = document.getElementById('cost-date');
+    const costDescriptionInput = document.getElementById('cost-description');
+    const costAmountInput = document.getElementById('cost-amount');
+    const paidBySelect = document.getElementById('paid-by');
+    const saveCostsButton = document.getElementById('save-costs');
+    const costsBreakdown = document.getElementById('costs-breakdown');
 
     let participantCount = 2;
     const outings = JSON.parse(localStorage.getItem('outings')) || [];
@@ -32,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const participantsKey = `participants_${selectedOutingIndex}`;
             const savedParticipants = JSON.parse(localStorage.getItem(participantsKey)) || [];
             displaySavedParticipants(savedParticipants);
+            populatePaidByDropdown(savedParticipants);
 
             participantFields.innerHTML = ''; 
             participantCount = 2;
@@ -74,6 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 localStorage.setItem(participantsKey, JSON.stringify(Array.from(participantNames)));
                 displaySavedParticipants(Array.from(participantNames));
+                populatePaidByDropdown(Array.from(participantNames)); 
                 messageContainer.textContent = 'Deelnemers zijn succesvol opgeslagen.';
                 messageContainer.style.color = 'green';
             };
@@ -90,5 +98,39 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
     }
+
+    function populatePaidByDropdown(participants) {
+        paidBySelect.innerHTML = '<option value="">Kies een deelnemer</option>'; 
+        participants.forEach(participant => {
+            const option = document.createElement('option');
+            option.value = participant;
+            option.textContent = participant;
+            paidBySelect.appendChild(option);
+        });
+    }
+
+    saveCostsButton.onclick = function () {
+        const costDate = costDateInput.value.trim();
+        const costDescription = costDescriptionInput.value.trim();
+        const costAmount = costAmountInput.value.trim();
+        const paidBy = paidBySelect.value.trim();
+
+        if (!costDate || !costDescription || !costAmount || !paidBy) {
+            messageContainer.textContent = 'Vul alstublieft alle velden in.';
+            messageContainer.style.color = 'red';
+            return;
+        }
+
+        const costItem = document.createElement('li');
+        costItem.textContent = `${costDate}: ${costDescription} - €${costAmount} (Betaald door: ${paidBy})`;
+        costsBreakdown.appendChild(costItem);
+
+        costDateInput.value = '';
+        costDescriptionInput.value = '';
+        costAmountInput.value = '';
+        paidBySelect.value = '';
+        messageContainer.textContent = 'Kosten zijn succesvol opgeslagen.';
+        messageContainer.style.color = 'green';
+    };
 });
 
