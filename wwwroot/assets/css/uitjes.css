@@ -14,6 +14,10 @@ nav {
     background-color: #025a95;
     color: #ffffff;
     padding: 10px 20px;
+    position: fixed; 
+    top: 0;
+    width: 100%;
+    z-index: 1000; 
 }
 
 nav .logo {
@@ -72,51 +76,28 @@ nav ul li a:focus::after {
 
 main {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column; 
     padding: 20px;
-    margin: 20px;
+    margin-top: 60px; 
 }
 
-.outings-list,
-.outing-details {
-    width: 45%;
+.outings-list {
     background-color: white;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
+.outing-details {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px; 
+}
+
 h1, h2, h3 {
     color: #025a95;
-}
-
-.homepage {
-    background-color: #d1e7dd; 
-    padding: 40px;
-    border-radius: 10px;
-    text-align: center; 
-    box-shadow: 0px 6px 20px #1b262c; 
-    border: 1px solid #4c9976; 
-}
-
-.homepage h1 { 
-    font-size: 2.5em;
-    color: #1b262c; 
-    margin-bottom: 20px; 
-}
-
-.homepage p { 
-    font-size: 1.2em;
-    color: #555; 
-    max-width: 800px;
-    margin: 0 auto; 
-}
-
-.homepage img { 
-    max-width: 200px;
-    margin-top: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 ul#outings li {
@@ -173,7 +154,7 @@ footer {
     padding: 10px 0;
     background-color: #025a95;
     color: white;
-    position: relative;
+    position: fixed; 
     bottom: 0;
     width: 100%;
 }
@@ -181,3 +162,4 @@ footer {
 footer p { 
     margin: 0; 
 }
+
