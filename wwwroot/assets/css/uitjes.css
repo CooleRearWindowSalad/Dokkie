@@ -14,7 +14,7 @@ nav {
     background-color: #025a95;
     color: #ffffff;
     padding: 10px 20px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 nav .logo { 
@@ -77,7 +77,6 @@ main {
     font-size: 1.8em;
 }
 
-/* Lijst met uitjes */
 ul#outings li {
     cursor: pointer;
     margin-bottom: 10px;
@@ -96,7 +95,6 @@ ul#outings li:hover {
     transform: scale(1.02);
 }
 
-/* Input velden */
 input, select {
     width: calc(100% - 20px);
     padding: 12px;
@@ -126,7 +124,6 @@ button:hover {
     background: linear-gradient(45deg, #028a95, #025a95);
 }
 
-/* Kostenverdeling lijst */
 ul#costs-breakdown {
     list-style-type: none;
     padding: 0;
@@ -158,4 +155,3 @@ footer {
 footer p {
     margin: 0;
 }
-
