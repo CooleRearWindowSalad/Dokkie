@@ -119,6 +119,15 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Functie om de datum te formatteren naar dd-mm-jjjj
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        return `${day}-${month}-${year}`;
+    }
+
     // Opslaan van de kosten
     saveCostsButton.onclick = function () {
         const costDate = costDateInput.value.trim();
@@ -133,7 +142,13 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        if (costAmount <= 0) {
+        if (costAmount < 0) {
+            messageContainer.textContent = 'Het bedrag kan niet negatief zijn.';
+            messageContainer.style.color = 'red';
+            return;
+        }
+
+        if (costAmount === 0) {
             messageContainer.textContent = 'Het bedrag moet groter zijn dan 0.';
             messageContainer.style.color = 'red';
             return;
@@ -176,10 +191,12 @@ document.addEventListener('DOMContentLoaded', function () {
         costsBreakdown.innerHTML = '';
         if (costs.length > 0) {
             costs.forEach(cost => {
+                const formattedDate = formatDate(cost.date);
                 const costItem = document.createElement('li');
-                costItem.textContent = `${cost.date}: ${cost.description} - €${cost.amount} (Betaald door: ${cost.paidBy})`;
+                costItem.textContent = `${formattedDate}: ${cost.description} - €${cost.amount} (Betaald door: ${cost.paidBy})`;
                 costsBreakdown.appendChild(costItem);
             });
         }
     }
 });
+
