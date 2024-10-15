@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const costsKey = `costs_${selectedOutingIndex}`;
             const savedCosts = JSON.parse(localStorage.getItem(costsKey)) || [];
-            displayCosts(savedCosts);
+            displayCosts(savedCosts); // Laad de opgeslagen kosten van het geselecteerde uitje
 
             // Reset het deelnemersformulier
             participantFields.innerHTML = '';
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 participantFields.appendChild(newInput);
             };
 
-            // Deelnemers opslaan
+            // Sla deelnemers op
             saveParticipantsButton.onclick = function () {
                 messageContainer.textContent = '';
                 const participantNames = new Set();
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Opgeslagen deelnemers worden weergegeven
+    // Functie om opgeslagen deelnemers weer te geven
     function displaySavedParticipants(participants) {
         savedParticipantsList.innerHTML = '';
         if (participants.length > 0) {
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Functie om de persoon die heeft betaald in te vullen
+    // Functie om de "betaald door"-dropdown in te vullen
     function populatePaidByDropdown(participants) {
         paidBySelect.innerHTML = '<option value="">Kies een deelnemer</option>';
         participants.forEach(participant => {
@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        if (currentOutingIndex === null) { // Controle of er een uitje is geselecteerd
+        if (currentOutingIndex === null) { // Controleer of er een uitje is geselecteerd
             messageContainer.textContent = 'Kies een uitje om kosten op te slaan.';
             return;
         }
@@ -152,9 +152,9 @@ document.addEventListener('DOMContentLoaded', function () {
         storedCosts.push(newCost);
         localStorage.setItem(costsKey, JSON.stringify(storedCosts));
 
-        displayCosts(storedCosts);
+        displayCosts(storedCosts); // Toon de nieuwe kosten in de lijst
 
-        // invoervelden resetten
+        // Reset de invoervelden
         costDateInput.value = '';
         costDescriptionInput.value = '';
         costAmountInput.value = '';
@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
         messageContainer.style.color = 'green';
     };
 
-    // Functie opgeslagen kosten worden weergegeven
+    // Functie om de opgeslagen kosten weer te geven
     function displayCosts(costs) {
         costsBreakdown.innerHTML = '';
         if (costs.length > 0) {
