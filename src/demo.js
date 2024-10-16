@@ -8,7 +8,7 @@ function displaySavedOutings() {
 
     savedOutingsList.innerHTML = "";
 
-    savedOutings.forEach((outing) => {
+    savedOutings.forEach((outing, index) => { 
         const li = document.createElement("li");
         li.classList.add("outing-item");
 
@@ -21,7 +21,7 @@ function displaySavedOutings() {
         redirectButton.innerHTML = '<i class="fas fa-arrow-right"></i>';
         redirectButton.classList.add("redirect-button");
         redirectButton.onclick = function() {
-            window.location.href = "uitjes.html"; 
+            window.location.href = `uitjes.html?outingIndex=${index}`; 
         };
         li.appendChild(redirectButton);
 
