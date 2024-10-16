@@ -18,98 +18,48 @@ document.addEventListener('DOMContentLoaded', function () {
     const outings = JSON.parse(localStorage.getItem('outings')) || [];
     let currentOutingIndex = null;
 
-    // Functie om de lijst van uitjes weer te geven
+    console.log('Uitjes in localStorage:', outings); // Toegevoegd voor debugging
+
+    // Functie om de bestaande uitjes weer te geven in de lijst
     function displayOutings() {
         outingsList.innerHTML = '';
-        outings.forEach((outing, index) => {
+        if (outings.length === 0) {
+            outingsList.innerHTML = '<li>Er zijn geen uitjes beschikbaar.</li>'; // Als er geen uitjes zijn
+        } else {
+            outings.forEach((outing, index) => {
+                const listItem = document.createElement('li');
+                listItem.textContent = outing.name;
+                listItem.addEventListener('click', () => {
+                    showOutingDetails(index);
+                });
+                outingsList.appendChild(listItem);
+            });
+        }
+    }
+
+    // Functie om details van het geselecteerde uitje weer te geven
+    function showOutingDetails(index) {
+        currentOutingIndex = index;
+        const outing = outings[index];
+        outingNameElement.textContent = outing.name;
+        displayParticipants(outing.participants);
+        populatePaidByOptions(outing.participants);
+        displayCosts(outing.costs || []);
+        outingDetailsSection.style.display = 'block';
+    }
+
+    // Functie om de opgeslagen deelnemers te laten zien
+    function displayParticipants(participants) {
+        savedParticipantsList.innerHTML = '';
+        participants.forEach(participant => {
             const listItem = document.createElement('li');
-            listItem.textContent = outing;
-            listItem.dataset.index = index;
-            outingsList.appendChild(listItem);
+            listItem.textContent = participant;
+            savedParticipantsList.appendChild(listItem);
         });
     }
 
-    displayOutings();
-
-    // Wanneer een uitje wordt geselecteerd
-    outingsList.addEventListener('click', function (event) {
-        if (event.target.tagName === 'LI') {
-            const selectedOutingIndex = parseInt(event.target.dataset.index);
-            currentOutingIndex = selectedOutingIndex;
-            const outingName = outings[selectedOutingIndex];
-            outingNameElement.textContent = outingName;
-
-            const participantsKey = `participants_${selectedOutingIndex}`;
-            const savedParticipants = JSON.parse(localStorage.getItem(participantsKey)) || [];
-            displaySavedParticipants(savedParticipants);
-            populatePaidByDropdown(savedParticipants);
-
-            const costsKey = `costs_${selectedOutingIndex}`;
-            const savedCosts = JSON.parse(localStorage.getItem(costsKey)) || [];
-            displayCosts(savedCosts);
-
-            participantFields.innerHTML = '';
-            participantCount = 2;
-
-            const initialParticipants = [document.createElement('input'), document.createElement('input')];
-            initialParticipants.forEach((input, index) => {
-                input.type = 'text';
-                input.placeholder = `Deelnemer ${index + 1}`;
-                participantFields.appendChild(input);
-            });
-
-            addParticipantButton.onclick = function () {
-                const newInput = document.createElement('input');
-                newInput.type = 'text';
-                newInput.placeholder = `Deelnemer ${++participantCount}`;
-                participantFields.appendChild(newInput);
-            };
-
-            saveParticipantsButton.onclick = function () {
-                messageContainer.textContent = '';
-                const participantNames = new Set();
-                const inputs = participantFields.querySelectorAll('input');
-
-                inputs.forEach(input => {
-                    const name = input.value.trim();
-                    if (name) participantNames.add(name);
-                });
-
-                if (participantNames.size < 2) {
-                    messageContainer.textContent = 'Vul alstublieft minimaal twee namen in.';
-                    messageContainer.style.color = 'red';
-                    return;
-                }
-
-                if (inputs.length > participantNames.size) {
-                    messageContainer.textContent = 'Er zijn dubbele namen ingevoerd. Pas dit aan.';
-                    messageContainer.style.color = 'red';
-                    return;
-                }
-
-                localStorage.setItem(participantsKey, JSON.stringify(Array.from(participantNames)));
-                displaySavedParticipants(Array.from(participantNames));
-                populatePaidByDropdown(Array.from(participantNames));
-                messageContainer.textContent = 'Deelnemers zijn succesvol opgeslagen.';
-                messageContainer.style.color = 'green';
-            };
-        }
-    });
-
-    // Functie om opgeslagen deelnemers weer te geven
-    function displaySavedParticipants(participants) {
-        savedParticipantsList.innerHTML = '';
-        if (participants.length > 0) {
-            participants.forEach(participant => {
-                const listItem = document.createElement('li');
-                listItem.textContent = participant;
-                savedParticipantsList.appendChild(listItem);
-            });
-        }
-    }
-
-    // Functie om de "betaald door"-dropdown in te vullen
-    function populatePaidByDropdown(participants) {
+    // Functie om de betaalopties te vullen op basis van de deelnemers
+    function populatePaidByOptions(participants) {
         paidBySelect.innerHTML = '<option value="">Kies een deelnemer</option>';
         participants.forEach(participant => {
             const option = document.createElement('option');
@@ -119,84 +69,81 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Functie om de datum te formatteren naar dd-mm-jjjj
-    function formatDate(dateString) {
-        const date = new Date(dateString);
-        const day = String(date.getDate()).padStart(2, '0');
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const year = date.getFullYear();
-        return `${day}-${month}-${year}`;
-    }
+    // Deelnemersveld dynamisch uitbreiden
+    addParticipantButton.addEventListener('click', () => {
+        participantCount++;
+        const newParticipantField = document.createElement('input');
+        newParticipantField.type = 'text';
+        newParticipantField.id = `participant-${participantCount}`;
+        newParticipantField.placeholder = `Deelnemer ${participantCount}`;
+        participantFields.appendChild(newParticipantField);
+    });
 
-    // Opslaan van de kosten
-    saveCostsButton.onclick = function () {
-        const costDate = costDateInput.value.trim();
-        const costDescription = costDescriptionInput.value.trim();
-        let costAmount = parseFloat(costAmountInput.value.trim()); // Parse het bedrag als een float
-        const paidBy = paidBySelect.value.trim();
-
-        // Validatie: controleren of alle velden zijn ingevuld en of het bedrag groter is dan 0
-        if (!costDate || !costDescription || !costAmount || !paidBy) {
-            messageContainer.textContent = 'Vul alstublieft alle velden in.';
-            messageContainer.style.color = 'red';
-            return;
+    // Deelnemers opslaan in localStorage
+    saveParticipantsButton.addEventListener('click', () => {
+        const participants = [];
+        for (let i = 1; i <= participantCount; i++) {
+            const participantInput = document.getElementById(`participant-${i}`);
+            if (participantInput && participantInput.value.trim() !== '') {
+                participants.push(participantInput.value.trim());
+            }
         }
-
-        if (costAmount < 0) {
-            messageContainer.textContent = 'Het bedrag kan niet negatief zijn.';
-            messageContainer.style.color = 'red';
-            return;
+        if (participants.length > 0) {
+            outings[currentOutingIndex].participants = participants;
+            localStorage.setItem('outings', JSON.stringify(outings));
+            displayParticipants(participants);
+            populatePaidByOptions(participants);
+            messageContainer.textContent = 'Deelnemers opgeslagen!';
+        } else {
+            messageContainer.textContent = 'Voer ten minste één deelnemer in.';
         }
+    });
 
-        if (costAmount === 0) {
-            messageContainer.textContent = 'Het bedrag moet groter zijn dan 0.';
-            messageContainer.style.color = 'red';
-            return;
+    // Kosten opslaan en weergeven
+    saveCostsButton.addEventListener('click', () => {
+        const date = costDateInput.value;
+        const description = costDescriptionInput.value;
+        const amount = costAmountInput.value;
+        const paidBy = paidBySelect.value;
+
+        if (date && description && amount && paidBy) {
+            const cost = { date, description, amount, paidBy };
+            if (!outings[currentOutingIndex].costs) {
+                outings[currentOutingIndex].costs = [];
+            }
+            outings[currentOutingIndex].costs.push(cost);
+            localStorage.setItem('outings', JSON.stringify(outings));
+            displayCosts(outings[currentOutingIndex].costs);
         }
+    });
 
-        // Formatteren van het bedrag naar 2 decimalen
-        costAmount = costAmount.toFixed(2);
-
-        if (currentOutingIndex === null) {
-            messageContainer.textContent = 'Kies een uitje om kosten op te slaan.';
-            return;
-        }
-
-        const costsKey = `costs_${currentOutingIndex}`;
-        const storedCosts = JSON.parse(localStorage.getItem(costsKey)) || [];
-
-        const newCost = {
-            date: costDate,
-            description: costDescription,
-            amount: costAmount, // Bewaar het bedrag met 2 decimalen
-            paidBy: paidBy
-        };
-
-        storedCosts.push(newCost);
-        localStorage.setItem(costsKey, JSON.stringify(storedCosts));
-
-        displayCosts(storedCosts);
-
-        costDateInput.value = '';
-        costDescriptionInput.value = '';
-        costAmountInput.value = '';
-        paidBySelect.value = '';
-
-        messageContainer.textContent = 'Kosten zijn succesvol opgeslagen.';
-        messageContainer.style.color = 'green';
-    };
-
-    // Functie om de opgeslagen kosten weer te geven
+    // Functie om de opgeslagen kosten weer te geven onder "Kostenverdeling"
     function displayCosts(costs) {
         costsBreakdown.innerHTML = '';
+        let totalAmount = 0;
+
         if (costs.length > 0) {
             costs.forEach(cost => {
                 const formattedDate = formatDate(cost.date);
                 const costItem = document.createElement('li');
                 costItem.textContent = `${formattedDate}: ${cost.description} - €${cost.amount} (Betaald door: ${cost.paidBy})`;
+
                 costsBreakdown.appendChild(costItem);
+                totalAmount += parseFloat(cost.amount);  // Totaal bedrag bijhouden
             });
         }
-    }
-});
 
+        // Toon het totaalbedrag onder de lijst met kosten
+        const totalCostElement = document.getElementById('total-cost');
+        totalCostElement.textContent = `Totale kosten: €${totalAmount.toFixed(2)}`;
+    }
+
+    // Datum formatteren naar leesbare vorm
+    function formatDate(dateString) {
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        return new Date(dateString).toLocaleDateString('nl-NL', options);
+    }
+
+    // Uitjes weergeven bij het laden van de pagina
+    displayOutings();
+});

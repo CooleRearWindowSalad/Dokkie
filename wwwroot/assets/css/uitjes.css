@@ -11,29 +11,30 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #025a95;
+    background-color: #025a95; 
     color: #ffffff;
     padding: 10px 20px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
+
 nav .logo { 
-    font-size: 1.8em;
+    font-size: 1.5em;
     font-weight: bold;
+    margin: 0;
     text-shadow: 2px 2px #000000;
     text-decoration: none;
     color: #ffffff;
 }
 
-nav ul {
+nav ul { 
     display: flex;
     list-style-type: none;
     margin: 0;
-    padding: 0;
+    padding: 0; 
 }
 
-nav ul li {
-    margin-left: 20px;
+nav ul li { 
+    margin-left: 20px; 
     position: relative;
     display: flex;
     align-items: center;
@@ -43,13 +44,47 @@ nav ul li a {
     color: #ffffff;
     text-decoration: none;
     font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 5px;
-    transition: background-color 0.3s ease-in-out;
+    position: relative;
+    transition: color 0.3s ease-in-out;
 }
 
-nav ul li a:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #98c1d9;
+}
+
+nav ul li a:active {
+    color: hsl(242, 47%, 29%);
+}
+
+nav ul li a.login-button::after {
+    display: none;
+}
+
+nav ul li a::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+    position: absolute;
+    bottom: -4px; 
+    left: 0;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-in-out;
+}
+
+nav ul li a:hover::after,
+nav ul li a:focus::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+nav img { 
+    width: 50px; 
+    height: auto;
+    margin-right: 10px;  
 }
 
 main {
@@ -128,6 +163,7 @@ ul#costs-breakdown {
     list-style-type: none;
     padding: 0;
     margin: 20px 0;
+    text-align: right;
 }
 
 ul#costs-breakdown li {
@@ -139,6 +175,12 @@ ul#costs-breakdown li {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    text-align: right;
+}
+
+p#total-cost {
+    text-align: right;
+    font-weight: bold;
 }
 
 footer {
@@ -155,3 +197,4 @@ footer {
 footer p {
     margin: 0;
 }
+
