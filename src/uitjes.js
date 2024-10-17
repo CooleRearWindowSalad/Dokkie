@@ -50,7 +50,17 @@ outingsList.addEventListener('click', function (event) {
         displayCosts(savedCosts);
 
         participantFields.innerHTML = '';
-        participantCount = 2; // Reset naar 2 velden
+        participantCount = savedParticipants.length || 2; // Set aantal velden op basis van opgeslagen deelnemers, minimaal 2
+        for (let i = 1; i <= participantCount; i++) {
+            const newParticipantInput = document.createElement('input');
+            newParticipantInput.type = 'text';
+            newParticipantInput.id = `participant-${i}`;
+            newParticipantInput.placeholder = `Deelnemer ${i}`;
+            participantFields.appendChild(newParticipantInput);
+            if (savedParticipants[i - 1]) {
+                newParticipantInput.value = savedParticipants[i - 1]; // Vul opgeslagen deelnemers in
+            }
+        }
     }
 });
 
@@ -96,7 +106,8 @@ saveParticipantsButton.addEventListener('click', () => {
         }
     }
 
-    if (participants.length > 0) {
+    // Controleer of er minimaal 2 deelnemers zijn
+    if (participants.length >= 2) {
         const participantsKey = `participants_${currentOutingIndex}`;
         localStorage.setItem(participantsKey, JSON.stringify(participants));
         displaySavedParticipants(participants);
@@ -104,7 +115,7 @@ saveParticipantsButton.addEventListener('click', () => {
         messageContainer.textContent = 'Deelnemers succesvol opgeslagen!';
         messageContainer.style.color = 'green';
     } else {
-        messageContainer.textContent = 'Voer ten minste één deelnemer in.';
+        messageContainer.textContent = 'Er moeten minimaal 2 deelnemers worden toegevoegd.';
         messageContainer.style.color = 'red';
     }
 });
