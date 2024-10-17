@@ -16,55 +16,58 @@
         </ul>
     </nav>
 
-    <main>
-        <section class="outings-list">
-            <h1>Bestaande Uitjes</h1>
-            <p>Klik op een uitje om deelnemers toe te voegen of te bekijken:</p>
-            <ul id="outings"></ul>
-        </section>
+    <main id="container">
+        <!-- Hoofdinhoud (deelnemers en kosten) -->
+        <div id="main-content">
+            <section class="outings-list">
+                <h1>Bestaande Uitjes</h1>
+                <p>Klik op een uitje om deelnemers toe te voegen of te bekijken:</p>
+                <ul id="outings"></ul>
+            </section>
 
-        <section class="outing-details" id="outing-details">
-            <h2 id="outing-name"></h2>
-            <div id="participant-section">
-                <h3>Deelnemers:</h3>
-                <div id="participant-fields">
-                    <input type="text" id="participant-1" placeholder="Deelnemer 1" />
-                    <input type="text" id="participant-2" placeholder="Deelnemer 2" />
+            <section class="outing-details" id="outing-details">
+                <h2 id="outing-name"></h2>
+                <div id="participant-section">
+                    <h3>Deelnemers:</h3>
+                    <div id="participant-fields">
+                        <input type="text" id="participant-1" placeholder="Deelnemer 1" />
+                        <input type="text" id="participant-2" placeholder="Deelnemer 2" />
+                    </div>
+                    <button id="add-participant">+ Voeg meer deelnemers toe</button>
+                    <button id="save-participants">Sla deelnemers op</button>
+
+                    <h3>Opgeslagen Deelnemers:</h3>
+                    <div id="participants-list">
+                        <ul id="saved-participants"></ul>
+                    </div>
+                    <p id="message-container"></p>
                 </div>
-                <button id="add-participant">+ Voeg meer deelnemers toe</button>
-                <button id="save-participants">Sla deelnemers op</button>
 
-                <h3>Opgeslagen Deelnemers:</h3>
-                <div id="participants-list">
-                    <ul id="saved-participants"></ul>
+                <div id="cost-section">
+                    <h3>Gemaakte kosten:</h3>
+                    <input type="date" id="cost-date" required />
+                    <input type="text" id="cost-description" placeholder="Omschrijving" required />
+                    <input type="number" id="cost-amount" placeholder="Bedrag" required />
+                    <label for="paid-by">Betaald door:</label>
+                    <select id="paid-by" required>
+                        <option value="">Kies een deelnemer</option>
+                    </select>
+                    <button id="save-costs">Sla kosten op</button>
                 </div>
-                <p id="message-container"></p>
-                
-            </div>
 
-            <br>
-            
-            <div id="cost-section">
-                <h3>Gemaakte kosten:</h3>
-                <p>Vul hier de gemaakte kosten in en geef aan welke gebruiker het heeft betaald. Sla de kosten
-                    daarna op. Dokkie gaat daarna de gemaakte kosten hieronder opslaan en verdelen tussen 
-                    iedereen die heeft meebetaald.</p>
-                <input type="date" id="cost-date" required />
-                <input type="text" id="cost-description" placeholder="Omschrijving" required />
-                <input type="number" id="cost-amount" placeholder="Bedrag" required />
-                <label for="paid-by">Betaald door:</label>
-                <select id="paid-by" required>
-                    <option value="">Kies een deelnemer</option>
-                </select>
-                <button id="save-costs">Sla kosten op</button>
-            </div>
+                <div id="split-section">
+                    <h3>Kostenverdeling</h3>
+                    <ul id="costs-breakdown"></ul>
+                    <p id="total-cost">Totale kosten: €0.00</p>
+                </div>
+            </section>
+        </div>
 
-            <div id="split-section">
-                <h3>Kostenverdeling</h3>
-                <ul id="costs-breakdown"></ul>
-                <p id="total-cost">Totale kosten: €0.00</p>
-            </div>
-        </section>
+        <!-- Sidebar (kosten per deelnemer) -->
+        <div id="sidebar">
+            <h3>Kosten per deelnemer</h3>
+            <ul id="costs-per-participant"></ul>
+        </div>
     </main>
 
     <footer>
@@ -74,4 +77,3 @@
     <script src="/src/uitjes.js"></script>
 </body>
 </html>
-
