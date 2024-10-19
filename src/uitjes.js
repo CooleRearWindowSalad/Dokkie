@@ -147,10 +147,55 @@ saveCostsButton.addEventListener('click', () => {
         costDescriptionInput.value = '';
         costAmountInput.value = '';
         paidBySelect.value = '';
+
+        messageContainer.textContent = 'Kosten succesvol opgeslagen!'; // Succesbericht
+        messageContainer.style.color = 'green'; // Kleur groen voor succes
     } else {
-        alert('Vul alle velden in voordat je de kosten opslaat.'); // Toon een foutmelding als niet alle velden zijn ingevuld
+        messageContainer.textContent = 'Vul alle velden in om de kosten op te slaan.'; // Foutmelding als niet alles is ingevuld
+        messageContainer.style.color = 'red'; // Kleur rood voor fout
     }
 });
+
+// Functie om het saldo per deelnemer te berekenen
+function calculateBalances(participantCosts, totalAmount) {
+    const participantsKey = `participants_${currentOutingIndex}`;
+    const savedParticipants = JSON.parse(localStorage.getItem(participantsKey)) || [];
+    const perParticipantShare = totalAmount / savedParticipants.length; // Gelijk verdeelde kosten per deelnemer
+
+    const balances = {};
+    savedParticipants.forEach(participant => {
+        balances[participant] = participantCosts[participant] - perParticipantShare;
+    });
+    return balances;
+}
+
+// Functie om het saldo per deelnemer weer te geven
+function displayBalances(balances) {
+    const balanceSection = document.createElement('ul');
+    balanceSection.innerHTML = ''; // Maak het saldo-overzicht leeg
+
+    for (const participant in balances) {
+        const listItem = document.createElement('li');
+        const balance = balances[participant].toFixed(2);
+        if (balance > 0) {
+            listItem.textContent = `${participant} krijgt €${balance} terug.`;
+        } else if (balance < 0) {
+            listItem.textContent = `${participant} moet €${Math.abs(balance).toFixed(2)} betalen.`;
+        } else {
+            listItem.textContent = `${participant} heeft precies betaald wat hij/zij moest.`;
+        }
+        balanceSection.appendChild(listItem);
+    }
+
+    // Voeg het saldo-overzicht toe aan de pagina
+    const existingBalanceSection = document.getElementById('balances');
+    if (existingBalanceSection) {
+        existingBalanceSection.replaceWith(balanceSection);
+    } else {
+        costsPerParticipantElement.parentElement.appendChild(balanceSection);
+    }
+    balanceSection.id = 'balances'; // Geef het saldo-overzicht een ID voor toekomstige vervanging
+}
 
 // Functie om de kosten weer te geven
 function displayCosts(costs) {
@@ -183,5 +228,10 @@ function displayCosts(costs) {
         listItem.textContent = `${participant}: €${participantCosts[participant].toFixed(2)}`; // Voeg de kosten per deelnemer toe
         costsPerParticipantElement.appendChild(listItem); // Voeg het lijstitem toe aan de lijst
     }
+
+    // Bereken het saldo per deelnemer en toon het
+    const balances = calculateBalances(participantCosts, totalAmount);
+    displayBalances(balances);
 }
+
 
