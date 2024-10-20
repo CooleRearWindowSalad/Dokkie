@@ -24,7 +24,7 @@ function displaySavedOutings() {
         redirectButton.innerHTML = '<i class="fas fa-arrow-right"></i>'; // Knop met een pijl-icoon
         redirectButton.classList.add("redirect-button"); // Voeg een CSS-klasse toe voor styling
         redirectButton.onclick = function() {
-            window.location.href = `uitjes.html?outingIndex=${index}`; // Stuur de gebruiker naar uitjes.html met het indexnummer van het uitje in de URL
+            window.location.href = `bestaand uitje.html?outingIndex=${index}`; // Stuur de gebruiker naar uitjes.html met het indexnummer van het uitje in de URL
         };
         li.appendChild(redirectButton); // Voeg de knop toe aan het <li>-element
 
