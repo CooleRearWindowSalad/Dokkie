@@ -183,6 +183,22 @@ p#total-cost {
     font-weight: bold;
 }
 
+.cost-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.blue-text {
+    color: blue;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.blue-text:hover {
+    text-decoration: underline;
+}
+
+
 footer {
     text-align: center;
     padding: 10px 0;
