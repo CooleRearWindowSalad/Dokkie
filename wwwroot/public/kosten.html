@@ -15,6 +15,7 @@
             <li><a href="bestaand uitje.html">Bestaande uitjes</a></li>
             <li><a href="kosten.html">Kosten overzicht</a></li>
         </ul>
+        <button id="openFilterBtn">Open Filters</button> 
     </nav>
 
     <main id="container">
@@ -22,10 +23,25 @@
             <section class="cost-summary">
                 <h1>Kosten Overzicht</h1>
                 <p>Bekijk en beheer de kosten voor verschillende uitjes:</p>
+
                 <ul id="costs-list"></ul>
             </section>
         </div>
     </main>
+
+    <!-- Filter Modal -->
+    <div id="filterModal" class="modal">
+        <div class="modal-content">
+            <span id="closeModal" class="close">&times;</span>
+            <h2>Filters</h2>
+            <div class="filter-section">
+                <input type="text" id="nameFilter" placeholder="Filter op naam" />
+                <input type="number" id="costFilter" placeholder="Filter op kosten" />
+                <input type="date" id="dateFilter" placeholder="Filter op datum" />
+                <button id="filterBtn">Filter</button> 
+            </div>
+        </div>
+    </div>
 
     <footer>
         <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>

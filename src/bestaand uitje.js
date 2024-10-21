@@ -269,4 +269,3 @@ viewCostsButton.addEventListener('click', (event) => {
     event.preventDefault(); // Voorkom de standaardactie van de link
     showCostsPopup(); // Toon de kosten in de pop-up
 });
-
