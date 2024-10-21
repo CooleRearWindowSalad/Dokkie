@@ -17,6 +17,7 @@ const costsPerParticipantElement = document.getElementById('costs-per-participan
 
 let participantCount = 2; // Initieel aantal deelnemers
 const outings = JSON.parse(localStorage.getItem('outings')) || []; // Haal uitjes op uit localStorage of maak een lege array
+
 let currentOutingIndex = null; // Huidige geselecteerde uitje
 
 // Functie om de lijst van uitjes weer te geven
@@ -63,7 +64,6 @@ outingsList.addEventListener('click', function (event) {
         }
     }
 });
-
 // Functie om opgeslagen deelnemers weer te geven
 function displaySavedParticipants(participants) {
     savedParticipantsList.innerHTML = ''; // Maak de deelnemerslijst leeg
@@ -94,7 +94,6 @@ addParticipantButton.addEventListener('click', () => {
     newParticipantInput.placeholder = `Deelnemer ${participantCount}`; // Placeholder tekst
     participantFields.appendChild(newParticipantInput); // Voeg het veld toe aan de pagina
 });
-
 // Functie om de deelnemers op te slaan
 saveParticipantsButton.addEventListener('click', () => {
     const participants = [];
@@ -119,7 +118,6 @@ saveParticipantsButton.addEventListener('click', () => {
         messageContainer.style.color = 'red'; // Kleur rood voor fout
     }
 });
-
 // Functie om kosten op te slaan
 saveCostsButton.addEventListener('click', () => {
     const costDate = costDateInput.value; // Haal de datum van de kosten op
@@ -155,7 +153,6 @@ saveCostsButton.addEventListener('click', () => {
         messageContainer.style.color = 'red'; // Kleur rood voor fout
     }
 });
-
 // Functie om het saldo per deelnemer te berekenen
 function calculateBalances(participantCosts, totalAmount) {
     const participantsKey = `participants_${currentOutingIndex}`;
@@ -168,7 +165,6 @@ function calculateBalances(participantCosts, totalAmount) {
     });
     return balances;
 }
-
 // Functie om het saldo per deelnemer weer te geven
 function displayBalances(balances) {
     const balanceSection = document.createElement('ul');
@@ -196,7 +192,6 @@ function displayBalances(balances) {
     }
     balanceSection.id = 'balances'; // Geef het saldo-overzicht een ID voor toekomstige vervanging
 }
-
 // Functie om de kosten weer te geven
 function displayCosts(costs) {
     costsBreakdown.innerHTML = ''; // Maak het overzicht van kosten leeg
@@ -221,7 +216,6 @@ function displayCosts(costs) {
     }
 
     totalCostElement.textContent = `Totale kosten: €${totalAmount.toFixed(2)}`; // Toon de totale kosten
-
     costsPerParticipantElement.innerHTML = ''; // Maak de kosten per deelnemer sectie leeg
     for (const participant in participantCosts) {
         const listItem = document.createElement('li'); // Maak een lijstitem voor de kosten per deelnemer
@@ -233,5 +227,3 @@ function displayCosts(costs) {
     const balances = calculateBalances(participantCosts, totalAmount);
     displayBalances(balances);
 }
-
-
