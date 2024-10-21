@@ -14,6 +14,7 @@ const saveCostsButton = document.getElementById('save-costs'); // Knop om de kos
 const costsBreakdown = document.getElementById('costs-breakdown'); // Lijst met overzicht van kosten
 const totalCostElement = document.getElementById('total-cost'); // Totale kosten
 const costsPerParticipantElement = document.getElementById('costs-per-participant'); // Kosten per deelnemer
+const viewCostsButton = document.querySelector('.cost-link a'); // Selecteer de knop voor het bekijken van kosten
 
 let participantCount = 2; // Initieel aantal deelnemers
 const outings = JSON.parse(localStorage.getItem('outings')) || []; // Haal uitjes op uit localStorage of maak een lege array
@@ -64,6 +65,7 @@ outingsList.addEventListener('click', function (event) {
         }
     }
 });
+
 // Functie om opgeslagen deelnemers weer te geven
 function displaySavedParticipants(participants) {
     savedParticipantsList.innerHTML = ''; // Maak de deelnemerslijst leeg
@@ -94,6 +96,7 @@ addParticipantButton.addEventListener('click', () => {
     newParticipantInput.placeholder = `Deelnemer ${participantCount}`; // Placeholder tekst
     participantFields.appendChild(newParticipantInput); // Voeg het veld toe aan de pagina
 });
+
 // Functie om de deelnemers op te slaan
 saveParticipantsButton.addEventListener('click', () => {
     const participants = [];
@@ -118,6 +121,7 @@ saveParticipantsButton.addEventListener('click', () => {
         messageContainer.style.color = 'red'; // Kleur rood voor fout
     }
 });
+
 // Functie om kosten op te slaan
 saveCostsButton.addEventListener('click', () => {
     const costDate = costDateInput.value; // Haal de datum van de kosten op
@@ -133,7 +137,7 @@ saveCostsButton.addEventListener('click', () => {
         savedCosts.push({
             date: costDate,
             description: costDescription,
-            amount: costAmount,
+            amount: parseFloat(costAmount), // Zorg ervoor dat het een getal is
             paidBy: paidBy
         });
 
@@ -153,6 +157,7 @@ saveCostsButton.addEventListener('click', () => {
         messageContainer.style.color = 'red'; // Kleur rood voor fout
     }
 });
+
 // Functie om het saldo per deelnemer te berekenen
 function calculateBalances(participantCosts, totalAmount) {
     const participantsKey = `participants_${currentOutingIndex}`;
@@ -165,6 +170,7 @@ function calculateBalances(participantCosts, totalAmount) {
     });
     return balances;
 }
+
 // Functie om het saldo per deelnemer weer te geven
 function displayBalances(balances) {
     const balanceSection = document.createElement('ul');
@@ -192,6 +198,7 @@ function displayBalances(balances) {
     }
     balanceSection.id = 'balances'; // Geef het saldo-overzicht een ID voor toekomstige vervanging
 }
+
 // Functie om de kosten weer te geven
 function displayCosts(costs) {
     costsBreakdown.innerHTML = ''; // Maak het overzicht van kosten leeg
@@ -223,7 +230,43 @@ function displayCosts(costs) {
         costsPerParticipantElement.appendChild(listItem); // Voeg het lijstitem toe aan de lijst
     }
 
-    // Bereken het saldo per deelnemer en toon het
+    // Bereken het saldo per deelnemer en toon het overzicht 
     const balances = calculateBalances(participantCosts, totalAmount);
     displayBalances(balances);
 }
+
+// Functie om de kosten in een pop-up te tonen
+function showCostsPopup() {
+    const popup = document.createElement('div'); // Maak een pop-up element
+    popup.className = 'popup'; // Voeg een klasse toe voor styling
+    popup.innerHTML = `
+        <div class="popup-content">
+            <span class="close">&times;</span>
+            <h2>Kosten Overzicht</h2>
+            <ul>${costsBreakdown.innerHTML}</ul>
+            <div>${totalCostElement.textContent}</div>
+            <h3>Kosten per Deelnemer</h3>
+            <ul>${costsPerParticipantElement.innerHTML}</ul>
+        </div>
+    `;
+    document.body.appendChild(popup); // Voeg de pop-up toe aan de body
+
+    // Sluit de pop-up wanneer de sluitknop wordt geklikt
+    popup.querySelector('.close').addEventListener('click', () => {
+        document.body.removeChild(popup);
+    });
+
+    // Sluit de pop-up wanneer er buiten de pop-up wordt geklikt
+    window.addEventListener('click', (event) => {
+        if (event.target === popup) {
+            document.body.removeChild(popup);
+        }
+    });
+}
+
+// Voeg een event listener toe voor de 'Bekijk Kosten' knop
+viewCostsButton.addEventListener('click', (event) => {
+    event.preventDefault(); // Voorkom de standaardactie van de link
+    showCostsPopup(); // Toon de kosten in de pop-up
+});
+
