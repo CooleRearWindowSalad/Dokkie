@@ -29,25 +29,14 @@ function displayCosts(filteredOutings = outings) {
     });
 }
 
-function filterCosts() {
-    const nameFilter = nameFilterInput.value.toLowerCase();
-    const costFilter = parseFloat(costFilterInput.value);
-    const dateFilter = dateFilterInput.value;
+const costsBreakdown = JSON.parse(localStorage.getItem("costsBreakdown")) || [];
+outings.push(costsBreakdown); // Voeg de nieuwe uitjesnaam toe aan de array
+localStorage.setItem("CostsBreakdown", JSON.stringify(outings)); // De bijgewerkte array opslaan in localStorage
 
-    const filteredOutings = outings.filter((outing, index) => {
-        const costsKey = `costs_${index}`;
-        const savedCosts = JSON.parse(localStorage.getItem(costsKey)) || [];
+errorMessage.textContent = ""; // Wis eventuele foutmeldingen
+outingNameInput.value = ""; // Maak het invoerveld leeg voor nieuwe invoer
+displaySavedOutings(); // Werk de lijst met opgeslagen uitjes bij
 
-        return savedCosts.some(cost => {
-            const matchesName = cost.name.toLowerCase().includes(nameFilter);
-            const matchesCost = isNaN(costFilter) || cost.amount <= costFilter;
-            const matchesDate = !dateFilter || cost.date === dateFilter;
-            return matchesName && matchesCost && matchesDate;
-        });
-    });
-
-    displayCosts(filteredOutings);
-}
 
 // Voeg event listeners toe
 filterBtn.addEventListener('click', () => {

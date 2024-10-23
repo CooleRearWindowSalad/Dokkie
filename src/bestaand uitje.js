@@ -49,8 +49,7 @@ outingsList.addEventListener('click', function (event) {
 
         const costsKey = `costs_${selectedOutingIndex}`; // Maak de key voor de opgeslagen kosten
         const savedCosts = JSON.parse(localStorage.getItem(costsKey)) || []; // Haal de kosten op of maak een lege array
-        displayCosts(savedCosts); // Toon de kosten
-
+        displayCosts(savedCosts);  // Toon de kosten 
         participantFields.innerHTML = ''; // Maak het invoerveld voor deelnemers leeg
         participantCount = savedParticipants.length || 2; // Aantal deelnemersvelden: gebaseerd op opgeslagen deelnemers of minimaal 2
         for (let i = 1; i <= participantCount; i++) {
@@ -201,7 +200,6 @@ function displayBalances(balances) {
 
 // Functie om de kosten weer te geven
 function displayCosts(costs) {
-    costsBreakdown.innerHTML = ''; // Maak het overzicht van kosten leeg
     let totalAmount = 0; // Totale kosten
     let participantCosts = {}; // Kosten per deelnemer
 
@@ -213,43 +211,51 @@ function displayCosts(costs) {
 
     if (costs.length > 0) {
         costs.forEach(cost => {
-            const formattedDate = new Date(cost.date).toLocaleDateString(); // Formatteer de datum
-            const costItem = document.createElement('li'); // Maak een lijstitem voor de kosten
-            costItem.textContent = `${formattedDate}: ${cost.description} - €${cost.amount} (Betaald door: ${cost.paidBy})`; // Voeg de details van de kosten toe
-            costsBreakdown.appendChild(costItem); // Voeg het lijstitem toe aan het overzicht
             totalAmount += parseFloat(cost.amount); // Tel de kosten op bij het totaal
             participantCosts[cost.paidBy] += parseFloat(cost.amount); // Tel de kosten op bij de deelnemer die betaald heeft
         });
     }
 
     totalCostElement.textContent = `Totale kosten: €${totalAmount.toFixed(2)}`; // Toon de totale kosten
-    costsPerParticipantElement.innerHTML = ''; // Maak de kosten per deelnemer sectie leeg
-    for (const participant in participantCosts) {
-        const listItem = document.createElement('li'); // Maak een lijstitem voor de kosten per deelnemer
-        listItem.textContent = `${participant}: €${participantCosts[participant].toFixed(2)}`; // Voeg de kosten per deelnemer toe
-        costsPerParticipantElement.appendChild(listItem); // Voeg het lijstitem toe aan de lijst
-    }
 
     // Bereken het saldo per deelnemer en toon het overzicht 
     const balances = calculateBalances(participantCosts, totalAmount);
     displayBalances(balances);
 }
 
-// Functie om de kosten in een pop-up te tonen
 function showCostsPopup() {
-    const popup = document.createElement('div'); // Maak een pop-up element
-    popup.className = 'popup'; // Voeg een klasse toe voor styling
-    popup.innerHTML = `
+    // Haal de opgeslagen kosten op van het huidige uitje
+    const costsKey = `costs_${currentOutingIndex}`;
+    const savedCosts = JSON.parse(localStorage.getItem(costsKey)) || []; // Haal de kosten op of maak een lege array
+
+    // Maak een pop-up element
+    const popup = document.createElement('div');
+    popup.className = 'popup';
+    
+    // Begin de inhoud van de pop-up
+    let popupContent = `
         <div class="popup-content">
             <span class="close">&times;</span>
             <h2>Kosten Overzicht</h2>
-            <ul>${costsBreakdown.innerHTML}</ul>
+            <ul>`;
+
+    // Voeg elke kostenpost toe aan de pop-up
+    savedCosts.forEach(cost => {
+        const formattedDate = new Date(cost.date).toLocaleDateString();
+        popupContent += `<li>${formattedDate}: ${cost.description} - €${cost.amount} (Betaald door: ${cost.paidBy})</li>`;
+    });
+
+    popupContent += `
+            </ul>
             <div>${totalCostElement.textContent}</div>
             <h3>Kosten per Deelnemer</h3>
             <ul>${costsPerParticipantElement.innerHTML}</ul>
         </div>
     `;
-    document.body.appendChild(popup); // Voeg de pop-up toe aan de body
+
+    // Voeg de inhoud toe aan de pop-up
+    popup.innerHTML = popupContent;
+    document.body.appendChild(popup);
 
     // Sluit de pop-up wanneer de sluitknop wordt geklikt
     popup.querySelector('.close').addEventListener('click', () => {
