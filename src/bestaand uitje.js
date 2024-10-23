@@ -42,6 +42,22 @@ outingsList.addEventListener('click', function (event) {
         const outingName = outings[selectedOutingIndex]; // Haal de naam van het uitje op
         outingNameElement.textContent = outingName; // Toon de naam van het geselecteerde uitje
 
+        // Verkrijg de querystring van de huidige URL
+        const queryString = window.location.search;
+
+        // Maak een URLSearchParams object
+        const urlParams = new URLSearchParams(queryString);
+
+        // Lees een specifieke parameter, bijvoorbeeld 'outingIndex'
+        const urlOutingIndex = urlParams.get('outingIndex');
+
+        // Controleer de waarde
+        if (urlOutingIndex) {
+            console.log('De waarde van outingIndex is:', urlOutingIndex);
+        } else {
+            console.log('De parameter outingIndex is niet gevonden in de URL.');
+        }
+
         const participantsKey = `participants_${selectedOutingIndex}`; // Maak de key voor de opgeslagen deelnemers
         const savedParticipants = JSON.parse(localStorage.getItem(participantsKey)) || []; // Haal opgeslagen deelnemers op of maak een lege array
         displaySavedParticipants(savedParticipants); // Toon de opgeslagen deelnemers
@@ -64,6 +80,35 @@ outingsList.addEventListener('click', function (event) {
         }
     }
 });
+
+
+// Dit komt in de 'Bestaande Uitjes' pagina
+document.addEventListener('DOMContentLoaded', function () {
+    // Haal de querystring van de huidige URL op
+    const queryString = window.location.search;
+
+    // Maak een URLSearchParams object om de parameters te lezen
+    const urlParams = new URLSearchParams(queryString);
+
+    // Haal de 'outingIndex' parameter op
+    const outingIndex = urlParams.get('outingIndex');
+
+    if (outingIndex !== null) {
+        // Converteer de index naar een integer
+        const selectedOutingIndex = parseInt(outingIndex);
+
+        // Simuleer een klik op het betreffende lijstitem om het juiste uitje te openen
+        const selectedOuting = outingsList.querySelector(`li[data-index="${selectedOutingIndex}"]`);
+        if (selectedOuting) {
+            selectedOuting.click();
+        } else {
+            console.error('Het geselecteerde uitje bestaat niet.');
+        }
+    }
+});
+
+
+
 
 // Functie om opgeslagen deelnemers weer te geven
 function displaySavedParticipants(participants) {
