@@ -228,6 +228,10 @@ function showCostsPopup() {
     const costsKey = `costs_${currentOutingIndex}`;
     const savedCosts = JSON.parse(localStorage.getItem(costsKey)) || []; // Haal de kosten op of maak een lege array
 
+    // Haal de opgeslagen deelnemers op
+    const participantsKey = `participants_${currentOutingIndex}`;
+    const savedParticipants = JSON.parse(localStorage.getItem(participantsKey)) || [];
+
     // Maak een pop-up element
     const popup = document.createElement('div');
     popup.className = 'popup';
@@ -245,11 +249,36 @@ function showCostsPopup() {
         popupContent += `<li>${formattedDate}: ${cost.description} - €${cost.amount} (Betaald door: ${cost.paidBy})</li>`;
     });
 
+    // Voeg de totale kosten en kosten per deelnemer toe aan de pop-up
     popupContent += `
             </ul>
             <div>${totalCostElement.textContent}</div>
             <h3>Kosten per Deelnemer</h3>
-            <ul>${costsPerParticipantElement.innerHTML}</ul>
+            <ul>`;
+
+    // Bereken kosten per deelnemer
+    let totalAmount = 0;
+    let participantCosts = {};
+
+    // Zet elke deelnemer op 0 kosten
+    savedParticipants.forEach(participant => {
+        participantCosts[participant] = 0;
+    });
+
+    // Tel de kosten per deelnemer
+    savedCosts.forEach(cost => {
+        totalAmount += parseFloat(cost.amount);
+        participantCosts[cost.paidBy] += parseFloat(cost.amount);
+    });
+
+    // Voeg de kosten per deelnemer toe aan de pop-up
+    savedParticipants.forEach(participant => {
+        const participantTotal = participantCosts[participant].toFixed(2);
+        popupContent += `<li>${participant}: €${participantTotal}</li>`;
+    });
+
+    popupContent += `
+            </ul>
         </div>
     `;
 
@@ -269,6 +298,7 @@ function showCostsPopup() {
         }
     });
 }
+
 
 // Voeg een event listener toe voor de 'Bekijk Kosten' knop
 viewCostsButton.addEventListener('click', (event) => {
