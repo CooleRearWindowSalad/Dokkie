@@ -92,17 +92,17 @@ main {
 }
 
 .homepage { 
-    background-color: #d1e7dd; 
+    background-color: #e8f4fb; 
     padding: 40px;
     border-radius: 10px;
     text-align: center; 
-    box-shadow: 0px 6px 20px #1b262c; 
+    box-shadow: 0px 6px 20px #484b4d; 
     border: 1px solid #4c9976; 
 }
 
 .homepage h1 { 
     font-size: 2.5em;
-    color: #1b262c; 
+    color: #1b262c;
     margin-bottom: 20px; 
 }
 
@@ -143,7 +143,7 @@ main {
 
 .outing-box {
     background-color: #f0f4f8;
-    border: 1px solid #166faa;
+    border: 1px solid #e8f4fb;
     padding: 15px;
     margin-bottom: 10px;
     border-radius: 5px;
@@ -158,11 +158,11 @@ main {
 
 .faq { 
     margin-top: 40px;
-    background-color: #d1e7dd; 
+    background-color: #e8f4fb; 
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0px 4px 15px rgb(58, 57, 57); 
-    border: 1px solid #4c9976; 
+    border: 1px solid #e8f4fb; 
 }
 
 .faq h2 { 
@@ -175,7 +175,7 @@ main {
 
 .faq-question { 
     background-color: #ffffff;
-    color: #1b262c;
+    color: #0b1114;
     width: 100%;
     border: none;
     padding: 15px;
