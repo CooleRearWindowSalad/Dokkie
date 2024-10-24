@@ -1,10 +1,10 @@
-body { 
-    font-size: 1.1em;
-    margin: 0;
+body {
     font-family: 'Roboto', sans-serif;
-    background-color: #f0f4f8; 
-    color: #1b262c; 
-    line-height: 1.6; 
+    background-color: #eef2f7;
+    color: #1b262c;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
 }
 
 nav {
@@ -15,7 +15,6 @@ nav {
     color: #ffffff;
     padding: 10px 20px;
 }
-
 
 nav .logo { 
     font-size: 1.5em;
@@ -57,10 +56,6 @@ nav ul li a:active {
     color: hsl(242, 47%, 29%);
 }
 
-nav ul li a.login-button::after {
-    display: none;
-}
-
 nav ul li a::after {
     content: '';
     display: block;
@@ -81,11 +76,6 @@ nav ul li a:focus::after {
     transform-origin: bottom left;
 }
 
-nav img { 
-    width: 50px; 
-    height: auto;
-    margin-right: 10px;  
-}
 
 main { 
     margin: 20px; 
