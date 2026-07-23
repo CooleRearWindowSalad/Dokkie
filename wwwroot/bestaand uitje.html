@@ -1,80 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bestaande Uitjes</title>
-    <link rel="stylesheet" href="/assets/css/bestaand uitje.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
-</head>
-<body>
-    <nav>
-        <a href="index.html" class="logo">Dokkie</a>
-        <ul>
-            <li><a href="index.html"></a></li>
-            <li><a href="nieuw uitje.html" class="active">Nieuw uitje</a></li>
-            <li><a href="bestaand uitje.html">Bestaand uitje</a></li>
-            
-        </ul>
-    </nav>
+<html lang="nl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dokkie - Bestaande uitjes</title>
+        <link rel="stylesheet" href="/assets/css/nav.css" />
+        <link rel="stylesheet" href="/assets/css/footer.css" />
+        <link rel="stylesheet" href="/assets/css/bestaand uitje.css" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
+    </head>
+    <body>
+        <nav>
+            <a href="index.html" class="logo">Dokkie</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="nieuw uitje.html">Nieuw uitje</a></li>
+                <li><a href="bestaand uitje.html" class="active" aria-current="page">Bestaand uitje</a></li>
+            </ul>
+        </nav>
 
-    <main id="container">
-        <div id="main-content">
-            <section class="outings-list">
-                <h1>Bestaande Uitjes</h1>
-                <p>Klik op een uitje om deelnemers toe te voegen of te bekijken:</p>
-                <ul id="outings"></ul>
-            </section>
+        <main id="container">
+            <div id="main-content">
+                <section class="outings-list">
+                    <h1>Bestaande uitjes</h1>
+                    <p>Klik op een uitje om deelnemers toe te voegen of te bekijken.</p>
+                    <ul id="outings"></ul>
+                </section>
 
-            <section class="outing-details" id="outing-details">
-                <h2 id="outing-name"></h2>
-                <div id="participant-section">
-                    <h3>Deelnemers:</h3>
-                    <div id="participant-fields">
-                        <input type="text" id="participant-1" placeholder="Deelnemer 1" />
-                        <input type="text" id="participant-2" placeholder="Deelnemer 2" />
+                <section class="outing-details" id="outing-details">
+                    <h2 id="outing-name"></h2>
+                    <div id="participant-section">
+                        <h3>Deelnemers</h3>
+                        <div id="participant-fields">
+                            <input type="text" id="participant-1" placeholder="Deelnemer 1" />
+                            <input type="text" id="participant-2" placeholder="Deelnemer 2" />
+                        </div>
+                        <button id="add-participant" type="button">+ Voeg meer deelnemers toe</button>
+                        <button id="save-participants" type="button">Sla deelnemers op</button>
+
+                        <h3>Opgeslagen deelnemers</h3>
+                        <div id="participants-list">
+                            <ul id="saved-participants"></ul>
+                        </div>
+                        <p id="message-container"></p>
                     </div>
-                    <button id="add-participant">+ Voeg meer deelnemers toe</button>
-                    <button id="save-participants">Sla deelnemers op</button>
 
-                    <h3>Opgeslagen Deelnemers:</h3>
-                    <div id="participants-list">
-                        <ul id="saved-participants"></ul>
+                    <div id="cost-section">
+                        <h3>Gemaakte kosten</h3>
+                        <input type="date" id="cost-date" required />
+                        <input type="text" id="cost-description" placeholder="Omschrijving" required />
+                        <input type="number" id="cost-amount" placeholder="Bedrag" required />
+                        <label for="paid-by">Betaald door</label>
+                        <select id="paid-by" required>
+                            <option value="">Kies een deelnemer</option>
+                        </select>
+                        <button id="save-costs" type="button">Sla kosten op</button>
                     </div>
-                    <p id="message-container"></p>
-                </div>
 
-                <div id="cost-section">
-                    <h3>Gemaakte kosten:</h3>
-                    <input type="date" id="cost-date" required />
-                    <input type="text" id="cost-description" placeholder="Omschrijving" required />
-                    <input type="number" id="cost-amount" placeholder="Bedrag" required />
-                    <label for="paid-by">Betaald door:</label>
-                    <select id="paid-by" required>
-                        <option value="">Kies een deelnemer</option>
-                    </select>
-                    <button id="save-costs">Sla kosten op</button>
-                </div>
-
-                <div id="split-section">
-                    <ul id="costs-breakdown"></ul>
-                    <div id="sidebar">
-                        <h3>Kosten per deelnemer</h3>
-                        <ul id="costs-per-participant"></ul>
+                    <div id="split-section">
+                        <ul id="costs-breakdown"></ul>
+                        <div id="sidebar">
+                            <h3>Kosten per deelnemer</h3>
+                            <ul id="costs-per-participant"></ul>
+                        </div>
+                        <p id="total-cost">Totale kosten: €0.00</p>
                     </div>
-                    <p id="total-cost">Totale kosten: €0.00</p>
-                </div>
-                <div class="cost-link">
-                    <a href="kosten.html" class="blue-text">Klik hier om meer info over de kosten te bekijken</a>
-                </div>
-            </section>
-        </div>
-    </main>
+                    <div class="cost-link">
+                        <a href="kosten.html" class="blue-text">Bekijk meer informatie over de kosten</a>
+                    </div>
+                </section>
+            </div>
+        </main>
 
-    <footer>
-        <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
-    </footer>
+        <footer>
+            <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
+        </footer>
 
-    <script src="/src/bestaand uitje.ts"></script>
-</body>
+        <script src="/src/bestaand uitje.ts"></script>
+    </body>
 </html>

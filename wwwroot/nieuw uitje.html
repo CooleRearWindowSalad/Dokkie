@@ -1,51 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dokkie - Nieuw Uitje</title>
+<html lang="nl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Dokkie - Nieuw uitje</title>
+        <link rel="stylesheet" href="/assets/css/nav.css" />
+        <link rel="stylesheet" href="/assets/css/footer.css" />
+        <link rel="stylesheet" href="/assets/css/nieuw uitje.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    </head>
+    <body>
+        <nav>
+            <a href="index.html" class="logo">Dokkie</a>
+            <ul>
+                <li><a href="nieuw uitje.html" class="active" aria-current="page">Nieuw uitje</a></li>
+                <li><a href="bestaand uitje.html">Bestaand uitje</a></li>
+            </ul>
+        </nav>
 
-    <link rel="stylesheet" href="/assets/css/index.css" />
-    <link rel="stylesheet" href="/assets/css/nieuw uitje.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-</head>
+        <main>
+            <section class="form-section">
+                <h2>Maak een nieuw uitje</h2>
+                <p>
+                    Vul hieronder de naam van je uitje in en sla het op. Daarna kun je het terugvinden bij
+                    <a href="bestaand uitje.html">Bestaand uitje</a> om deelnemers en kosten toe te voegen.
+                </p>
+                <div id="error-message" class="error"></div>
+                <div class="form-group">
+                    <label for="outing-name">Naam van het uitje</label>
+                    <input type="text" id="outing-name" placeholder="Bijv. borrelavond" required />
+                </div>
 
-<body>
-    <nav>
-        <a href="index.html" class="logo">Dokkie</a>
-        <ul>
-            <li><a href="index.html" class="active"></a></li>
-            <li><a href="nieuw uitje.html">Nieuw uitje</a></li>
-            <li><a href="bestaand uitje.html">Bestaand uitje</a></li>         
-        </ul>
-    </nav>
-          
-    <main>
-        <section class="form-section">
-            <h2>Maak een nieuw uitje</h2>
-            <div id="error-message" class="error"></div>
-            <div class="form-group">
-                <p>Vul hieronder de naam van je uitje toe en sla het op. Onder het kopje "bestaand uitje" kun 
-                    je de bestaande uitjes bekijken. Wanneer je een nieuwe uitje opslaat, kan je ze ook hieronder 
-                    bekijken. als je op de pijltjes aan de rechterkant drukt, wordt je geleid naar de 
-                    bestaande uitjes pagina. Daar kan je dingen aanpassen aan dat uitje.</p>
-                <label for="outing-name">Naam van het uitje</label>
-                <input type="text" id="outing-name" placeholder="Bijv. borrelavond" required>
-            </div>
+                <button id="save-button" class="button" type="button">Opslaan</button>
+                <ul id="saved-outings-list" class="saved-outings"></ul>
+            </section>
+        </main>
 
-            <button id="save-button" class="button">Opslaan</button>
-            <br>
-            <ul id="saved-outings-list" class="saved-outings"></ul> 
-            
-        </section>
-    </main>
+        <footer>
+            <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
+        </footer>
 
-    <footer>
-        <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
-    </footer>
-
-    <script src="/src/nieuw uitje.ts" type="module"></script>
-    
-</body>
+        <script src="/src/nieuw uitje.ts" type="module"></script>
+    </body>
 </html>

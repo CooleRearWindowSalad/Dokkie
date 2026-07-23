@@ -4,7 +4,7 @@
         "experimentalDecorators": true,
         "useDefineForClassFields": false,
         "module": "ESNext",
-        "moduleResolution": "Node",
+        "moduleResolution": "Bundler",
         "moduleDetection": "force",
         "strict": true,
         "sourceMap": true,

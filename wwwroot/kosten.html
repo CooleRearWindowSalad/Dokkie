@@ -1,51 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kosten Overzicht</title>
-    <link rel="stylesheet" href="/assets/css/kosten.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
-</head>
-<body>
-    <nav>
-        <a href="index.html" class="logo">Dokkie</a>
-        <ul>
-            <li><a href="nieuw uitje.html">Nieuw uitje</a></li>
-            <li><a href="bestaand uitje.html">Bestaande uitjes</a></li>
-            <li><a href="kosten.html">Kosten overzicht</a></li>
-        </ul>
-        <button id="openFilterBtn">Open Filters</button> 
-    </nav>
+<html lang="nl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dokkie - Kosten overzicht</title>
+        <link rel="stylesheet" href="/assets/css/nav.css" />
+        <link rel="stylesheet" href="/assets/css/footer.css" />
+        <link rel="stylesheet" href="/assets/css/kosten.css" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
+    </head>
+    <body>
+        <nav>
+            <a href="index.html" class="logo">Dokkie</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="nieuw uitje.html">Nieuw uitje</a></li>
+                <li><a href="bestaand uitje.html">Bestaand uitje</a></li>
+                <li><a href="kosten.html" class="active" aria-current="page">Kosten overzicht</a></li>
+            </ul>
+            <button id="openFilterBtn" class="nav-button" type="button">Open filters</button>
+        </nav>
 
-    <main id="container">
-        <div id="main-content">
-            <section class="cost-summary">
-                <h1>Kosten Overzicht</h1>
-                <p>Bekijk en beheer de kosten voor verschillende uitjes:</p>
+        <main id="container">
+            <div id="main-content">
+                <section class="cost-summary">
+                    <h1>Kosten overzicht</h1>
+                    <p>Bekijk en beheer de kosten voor verschillende uitjes.</p>
+                    <ul id="costs-list"></ul>
+                </section>
+            </div>
+        </main>
 
-                <ul id="costs-list"></ul>
-            </section>
-        </div>
-    </main>
-
-    <div id="filterModal" class="modal">
-        <div class="modal-content">
-            <span id="closeModal" class="close">&times;</span>
-            <h2>Filters</h2>
-            <div class="filter-section">
-                <input type="text" id="nameFilter" placeholder="Filter op naam" />
-                <input type="number" id="costFilter" placeholder="Filter op kosten" />
-                <input type="date" id="dateFilter" placeholder="Filter op datum" />
-                <button id="filterBtn">Filter</button> 
+        <div id="filterModal" class="modal">
+            <div class="modal-content">
+                <span id="closeModal" class="close">&times;</span>
+                <h2>Filters</h2>
+                <div class="filter-section">
+                    <input type="text" id="nameFilter" placeholder="Filter op naam" />
+                    <input type="number" id="costFilter" placeholder="Filter op kosten" />
+                    <input type="date" id="dateFilter" placeholder="Filter op datum" />
+                    <button id="filterBtn" type="button">Filter</button>
+                </div>
             </div>
         </div>
-    </div>
 
-    <footer>
-        <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
-    </footer>
+        <footer>
+            <p>&copy; 2024 Dokkie. Alle rechten voorbehouden.</p>
+        </footer>
 
-    <script src="/src/kosten.ts"></script>
-</body>
+        <script src="/src/kosten.ts"></script>
+    </body>
 </html>

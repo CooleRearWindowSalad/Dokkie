@@ -1,13 +1,13 @@
-const faqQuestions = document.querySelectorAll(".faq-question");
+const faqQuestions = document.querySelectorAll('.faq-question') as NodeListOf<HTMLElement>;
 
-faqQuestions.forEach(question => {
-    question.addEventListener("click", () => {
-        const answer = question.nextElementSibling;
+Array.from(faqQuestions).forEach((question) => {
+    question.addEventListener('click', () => {
+        const answer = question.nextElementSibling as HTMLElement | null;
 
         if (answer) {
-            answer.style.display = (answer.style.display === "block") ? "none" : "block";
+            answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
         }
 
-        question.classList.toggle("active");
+        question.classList.toggle('active');
     });
 });
