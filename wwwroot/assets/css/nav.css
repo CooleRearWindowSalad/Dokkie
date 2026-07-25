@@ -1,8 +1,20 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+}
+
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
+    width: 100%;
     background: linear-gradient(135deg, #025a95, #0276c2);
     color: #ffffff;
     padding: 14px 20px;
