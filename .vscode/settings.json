@@ -1,4 +1,3 @@
-//NOTE: We want to disable all auto-formatting/auto-fixing for our students
 {
     "eslint.format.enable": true,
     "editor.defaultFormatter": null,
